@@ -1,0 +1,4125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dokumentasi Panel MyForum</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+
+    <nav class="sidebar">
+        <h2 class="sidebar-header">Dokumentasi MyForum</h2>
+        <ul>
+            <li><a href="#intro">Introduksi</a></li>
+            <li><a href="#login">Login & Akses</a></li>
+            <li><a href="#dashboard">Ringkasan Dashboard</a></li>
+            <li><a href="#HS-Forum">HS Forum</a></li>
+            <li><a href="#HSForum-AuditorAdmin">HS Forum (Auditor & Admin)</a></li>
+            <li><a href="#HSForum-Datalama">HS Forum (Data Lama)</a></li>
+            <li><a href="#HSForum-OP">HS Forum (OP)</a></li>
+            <li><a href="#HRD-Management-Grafik">HRD Management (View Grafik)</a></li>
+            <li><a href="#HRD-Management-Absensi">HRD Management (View +Tambah Absensi)</a></li>
+            <li><a href="#HRD-Management-ReportAbsensi">HRD Management (View Report Absensi)</a></li>
+            <li><a href="#KPI-Management-Setting">KPI Management (Setting KPI)</a></li>
+            <li><a href="#KPI-Management-Reporting">KPI Management (Reporting KPI)</a></li>
+            <li><a href="#KPI-Management-Transaction">KPI Management (Transaction KPI)</a></li>
+            <li><a href="#Reporting-DataPeriodeLama">Reporting (Data Periode Lama)</a></li>
+            <li><a href="#Reporting-ReportingPeriode">Reporting (Reporting Periode)</a></li>
+            <li><a href="#Configure-DaftarSitus">Configure (Daftar Situs)</a></li>
+            <li><a href="#Configure-DaftarJabatan">Configure (Daftar Jabatan)</a></li>
+            <li><a href="#Configure-DaftarStaff">Configure (Daftar Staff)</a></li>
+            <li><a href="#Configure-Topik">Configure (Topik)</a></li>
+            <li><a href="#Configure-MigrasiUser">Configure (Migrasi User)</a></li>
+            <li><a href="#Configure-ResetPaswword">Configure (Reset Paswword)</a></li>
+            <li><a href="#Configure-SettingPengumuman">Configure (Setting Pengumuman)</a></li>
+            <li><a href="#Configure-SettingsPeriode">Configure (Settings Periode)</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        
+        <section id="intro">
+            <h1>Panduan Admin Panel My Forum</h1>
+            <p>Selamat datang di panduan resmi untuk panel admin MyForum.</p>
+        </section>
+
+        <hr>
+
+        <section id="login">
+            <img src="images/login.png" alt="">
+            <h2>Login & Akses</h2>
+            <p>Untuk mengakses panel, masuk ke <code>https://myforum.hsgroup-app.top/auth/login</code> di browser Anda.</p>
+            <ul>
+                <li><strong>Username:</strong> Username yang diberikan oleh SPV</li>
+                <li><strong>Password:</strong> Password yang diberikan oleh SPV</li>
+            </ul>
+            <div class="note">
+                <strong>Note:</strong> Jika Anda kehilangan password, silakan hubungi SPV secara langsung.
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="dashboard">
+            <h2>Ringkasan Dasbor</h2>
+            <img src="images/dashboard.png" alt="Dashboard Utama">
+            <img src="images/kpi-rangking.png" alt="KPI Ranking">
+            <p>Setelah login, anda akan melihat dasbor utama. Terdapat fitur sebagai berikut :</p>
+            <ol>
+                <li><strong>Topik Ranking:</strong> Menampilkan daftar topik dalam bentuk kartu dengan jumlah data per topik. Kartu akan berubah warna secara dinamis berdasarkan rasio data, memudahkan identifikasi topik dengan aktivitas tinggi atau rendah.</li>                
+                <li><strong>KPI Ranking:</strong> Menampilkan dua kategori peringkat staff - "The Worst" untuk staff dengan total kesalahan tertinggi dan "The Best" untuk staff dengan total tidak bersalah tertinggi. Data diperbarui otomatis setiap menit.</li>
+                <li><strong>Tombol Menu:</strong> Tombol menu untuk mengakses fitur-fitur yang ada pada panel.</li>
+            </ol>
+        </section>
+
+        <hr>
+
+<section id="HS-Forum">
+    <h2>HS Forum</h2>
+    <img src="images/hsforum.png" alt="HS Forum Dashboard">
+    <p>HS Forum adalah halaman dashboard yang menampilkan ringkasan case management dan data kehadiran staff. Halaman ini terbagi menjadi dua tab utama:</p>
+    <h3>1. Tab HS Forum</h3>
+    <p>Menampilkan statistik case dalam bentuk kartu berwarna dan data absensi staff untuk periode yang dipilih.</p>
+    <p></p>
+    <h4>A. Kategori Case</h4>
+    <img src="images/forumcase.png" alt="HS Forum Case">
+    <table>
+        <thead>
+            <tr>
+                <th>Kategori</th>
+                <th>Deskripsi</th>
+                <th>Warna Kartu</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Open Cases</td>
+                <td>Menampilkan jumlah case yang masih berstatus terbuka (belum ditangani). Klik "Info Lebih..." untuk melihat detail.</td>
+                <td>Abu-abu terang</td>
+            </tr>
+            <tr>
+                <td>On Progress Cases</td>
+                <td>Menampilkan jumlah case yang sedang dalam proses penanganan.</td>
+                <td>Fuchsia</td>
+            </tr>
+            <tr>
+                <td>On Progress (Tidak Bersalah)</td>
+                <td>Case dalam proses dengan status staff tidak bersalah.</td>
+                <td>Indigo</td>
+            </tr>
+            <tr>
+                <td>On Progress (Kesalahan)</td>
+                <td>Case dalam proses dengan status staff bersalah/ada kesalahan.</td>
+                <td>Orange</td>
+            </tr>
+            <tr>
+                <td>Pending Cases</td>
+                <td>Case yang tertunda dan menunggu tindak lanjut.</td>
+                <td>Abu-abu</td>
+            </tr>
+            <tr>
+                <td>Closed Cases (Tidak Bersalah)</td>
+                <td>Case yang sudah ditutup dengan hasil staff tidak bersalah.</td>
+                <td>Info (Biru)</td>
+            </tr>
+            <tr>
+                <td>Closed Cases Kesalahan (Low)</td>
+                <td>Case ditutup dengan tingkat kesalahan rendah.</td>
+                <td>Hijau</td>
+            </tr>
+            <tr>
+                <td>Closed Cases Kesalahan (Medium)</td>
+                <td>Case ditutup dengan tingkat kesalahan sedang.</td>
+                <td>Kuning</td>
+            </tr>
+            <tr>
+                <td>Closed Cases Kesalahan (High)</td>
+                <td>Case ditutup dengan tingkat kesalahan tinggi.</td>
+                <td>Merah</td>
+            </tr>
+            <tr>
+                <td>Mistake Cases</td>
+                <td>Case yang dikategorikan sebagai kesalahan sistem atau human error.</td>
+                <td>Hitam</td>
+            </tr>
+            <tr>
+                <td>Live Chat</td>
+                <td>Jumlah case yang berasal dari live chat. <em>(Hanya muncul jika user memiliki akses)</em></td>
+                <td>Navy</td>
+            </tr>
+        </tbody>
+    </table>
+    <p></p>
+<h4>B. Kalender Absensi</h4>
+<p>Menampilkan data kehadiran staff dalam bentuk grid kalender untuk tahun berjalan.</p>
+<img src="images/absensi.png" alt="HS Absensi">
+<table>
+    <thead>
+        <tr>
+            <th>Fitur</th>
+            <th>Deskripsi</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Pemilihan Bulan</td>
+            <td>Dropdown untuk memilih bulan dan tahun yang ingin ditampilkan.</td>
+        </tr>
+        <tr>
+            <td>Legend Status</td>
+            <td>Keterangan warna untuk setiap status kehadiran (Hadir, Telat, Sakit, Izin, Tanpa Kabar, Cuti).</td>
+        </tr>
+        <tr>
+            <td>Grid Kalender</td>
+            <td>Menampilkan status kehadiran per tanggal dengan ikon dan warna berbeda.</td>
+        </tr>
+        <tr>
+            <td>Detail Interaktif</td>
+            <td>Klik pada tanggal dengan status selain "Hadir" untuk melihat modal yang berisi: tanggal lengkap, status kehadiran, keterangan/remarks (dengan link otomatis clickable), dan bukti foto (jika ada) yang dapat diklik untuk zoom.</td>
+        </tr>
+    </tbody>
+</table>
+
+<br><br>
+<h3>2. Tab KPI</h3>
+<p>Tab KPI menampilkan sistem evaluasi performa staff berdasarkan Key Performance Indicator dengan visualisasi interaktif dan detail pemotongan per kategori.</p>
+<img src="images/kpi.png" alt="HS KPI Dashboard">
+<br><br>
+<h4>A. Panel KPI (Kiri)</h4>
+<p>Menampilkan rincian KPI dalam bentuk tabel dengan fitur:</p>
+<table>
+    <thead>
+        <tr>
+            <th>Fitur</th>
+            <th>Deskripsi</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Data KPI</td>
+            <td>Menampilkan kategori KPI dengan badge berwarna (ABSENSI, FORUM, MISTAKE, TRANSACTION, LIVECHAT).</td>
+        </tr>
+        <tr>
+            <td>Max % vs % Saat Ini</td>
+            <td>Perbandingan persentase maksimal dengan persentase saat ini, dilengkapi mini progress bar visual.</td>
+        </tr>
+        <tr>
+            <td>Tombol Details</td>
+            <td>Membuka modal yang menampilkan detail pemotongan per kategori KPI.</td>
+        </tr>
+    </tbody>
+</table>
+<br>
+<h4>B. Panel Bonus (Kanan)</h4>
+<p>Visualisasi bonus KPI dalam bentuk liquid animation dengan fitur:</p>
+<table>
+    <thead>
+        <tr>
+            <th>Fitur</th>
+            <th>Deskripsi</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Animasi Liquid</td>
+            <td>Cairan bergerak sesuai persentase bonus dengan warna dinamis (hijau untuk tinggi, merah untuk rendah).</td>
+        </tr>
+        <tr>
+            <td>Efek Interaktif</td>
+            <td>Klik pada visual untuk memunculkan efek retakan kaca yang mengikuti posisi kursor.</td>
+        </tr>
+        <tr>
+            <td>Ringkasan Bonus</td>
+            <td>Menampilkan Max Total, Total Saat Ini, dan Total Potongan dalam persentase.</td>
+        </tr>
+    </tbody>
+</table>
+<br>
+<h4>C. Detail KPI (Modal)</h4>
+<p>Setiap kategori KPI memiliki tampilan detail yang berbeda:</p>
+<table>
+    <thead>
+        <tr>
+            <th>Kategori</th>
+            <th>Informasi yang Ditampilkan</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Absensi</td>
+            <td>Tabel detail kehadiran staff: nama, tanggal, status, keterangan, dan nilai pemotongan per kejadian.</td>
+        </tr>
+        <tr>
+            <td>Forum</td>
+            <td>Tabel case staff sendiri + tabel tim (khusus OP): ID staff, nama, situs, status kesalahan (Low/Medium/High), tanggal, dan pemotongan.</td>
+        </tr>
+        <tr>
+            <td>Mistake</td>
+            <td>Tabel mistake case: Case ID, topik, situs, status case, tanggal, dan pemotongan (maksimal 3 case pertama).</td>
+        </tr>
+        <tr>
+            <td>Live Chat</td>
+            <td>Tabel live chat case: Case ID, topik, situs, status, tanggal, kategori (Durasi/Tutur Bahasa), dan pemotongan (max 20%).</td>
+        </tr>
+        <tr>
+            <td>Transaction</td>
+            <td>Dua tabel: <strong>Quota</strong> (Deposit/Withdraw vs target quota) dan <strong>Duration</strong> (jumlah transaksi lambat dengan potongan 1% per 100 data).</td>
+        </tr>
+    </tbody>
+</table>
+<br>
+<img src="images/bonus-kpi.png" alt="HS Bonus KPI Detail">
+<h4>D. Fitur Tambahan</h4>
+<table>
+    <thead>
+        <tr>
+            <th>Fitur</th>
+            <th>Deskripsi</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Auto-refresh</td>
+            <td>Data KPI otomatis diperbarui saat generate bonus dilakukan.</td>
+        </tr>
+        <tr>
+            <td>Filter & Search</td>
+            <td>Setiap tabel detail dilengkapi fitur pencarian dan pagination untuk memudahkan navigasi data.</td>
+        </tr>
+        <tr>
+            <td>Responsive Design</td>
+            <td>Tampilan menyesuaikan ukuran layar untuk pengalaman optimal di berbagai perangkat.</td>
+        </tr>
+    </tbody>
+</table>
+
+</section>
+
+        <hr>
+
+<section id="HSForum-AuditorAdmin">
+    <h2>HS Forum (Auditor & Admin)</h2>
+    <img src="images/hsforum-auditor-admin.png" alt="HS Forum Auditor Dashboard">
+    <p>Menu HS Forum (Auditor & Admin) adalah halaman untuk melakukan audit terhadap case yang masuk dari staff. Halaman ini memiliki beberapa fitur utama untuk mengelola dan mengaudit case.</p>
+    <br>
+    <h3>A. Dashboard Statistik</h3>
+    <p>Menampilkan ringkasan jumlah case dalam berbagai kategori status dengan kartu berwarna:</p>
+    <img src="images/forum-auditor.png" alt="HS Forum Auditor">
+    <table>
+        <thead>
+            <tr>
+                <th>Kategori</th>
+                <th>Deskripsi</th>
+                <th>Warna Kartu</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Open Cases</td>
+                <td>Case yang baru dibuat dan belum ditangani auditor.</td>
+                <td>Abu-abu Terang</td>
+            </tr>
+            <tr>
+                <td>On Progress Cases</td>
+                <td>Case yang sedang dalam proses audit (belum ada status kesalahan).</td>
+                <td>Fuchsia</td>
+            </tr>
+            <tr>
+                <td>On Progress (Tidak Bersalah)</td>
+                <td>Case dalam proses dengan status staff tidak bersalah.</td>
+                <td>Indigo</td>
+            </tr>
+            <tr>
+                <td>On Progress (Kesalahan)</td>
+                <td>Case dalam proses dengan status staff bersalah (Low/Medium/High).</td>
+                <td>Orange</td>
+            </tr>
+            <tr>
+                <td>Pending Cases</td>
+                <td>Case yang ditunda dan menunggu informasi tambahan.</td>
+                <td>Abu-abu</td>
+            </tr>
+            <tr>
+                <td>Closed Cases (Tidak Bersalah)</td>
+                <td>Case ditutup dengan hasil staff tidak bersalah.</td>
+                <td>Info (Biru)</td>
+            </tr>
+            <tr>
+                <td>Closed Cases Kesalahan (Low/Medium/High)</td>
+                <td>Case ditutup dengan tingkat kesalahan rendah/sedang/tinggi.</td>
+                <td>Hijau / Kuning / Merah</td>
+            </tr>
+            <tr>
+                <td>Mistake Cases</td>
+                <td>Case yang dikategorikan sebagai kesalahan sistem atau force majeure.</td>
+                <td>Hitam</td>
+            </tr>
+            <tr>
+                <td>Live Chat</td>
+                <td>Case khusus dari live chat (Durasi/Tutur Bahasa).</td>
+                <td>Navy</td>
+            </tr>
+        </tbody>
+    </table>
+    <br><br>
+    <h3>B. Fitur Tambah Topik Audit</h3>
+    <p>Form untuk membuat case audit baru dengan fitur:</p>
+    <img src="images/input-forum-auditor.png" alt="HS Forum Input Auditor">
+    <table>
+        <thead>
+            <tr>
+                <th>Field</th>
+                <th>Deskripsi</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Dibuat Untuk (ID Admin)</td>
+                <td>Pilih ID Admin staff yang akan diaudit menggunakan datalist dengan autocomplete.</td>
+            </tr>
+            <tr>
+                <td>Dibuat Untuk (Nama Staff)</td>
+                <td>Nama staff akan otomatis terisi setelah memilih ID Admin.</td>
+            </tr>
+            <tr>
+                <td>Refer Situs</td>
+                <td>Dropdown situs yang tersedia untuk staff terpilih.</td>
+            </tr>
+            <tr>
+                <td>Topik</td>
+                <td>Pilih topik audit dari dropdown master topik (dengan Select2 search).</td>
+            </tr>
+            <tr>
+                <td>Upload Gambar</td>
+                <td>Upload screenshot case. Mendukung drag-drop atau <strong>paste langsung dari clipboard (Ctrl+V)</strong>.</td>
+            </tr>
+            <tr>
+                <td>Deskripsi Topik</td>
+                <td>Penjelasan detail case menggunakan editor Summernote (mendukung formatting).</td>
+            </tr>
+            <tr>
+                <td>Periode</td>
+                <td>Periode audit akan otomatis terisi sesuai periode aktif saat ini.</td>
+            </tr>
+        </tbody>
+    </table>
+    <br><br>
+    <h3>C. Manajemen Case</h3>
+    <p>Setiap kategori case memiliki halaman terpisah dengan tabel data dan fitur:</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Aksi</th>
+                <th>Deskripsi</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Comment (Pensil)</td>
+                <td>Membuka halaman detail untuk menambahkan komentar audit dan mengubah status case.</td>
+            </tr>
+            <tr>
+                <td>Details (Info)</td>
+                <td>Melihat detail lengkap case yang sudah ditutup (read-only).</td>
+            </tr>
+            <tr>
+                <td>Search & Filter</td>
+                <td>Setiap tabel dilengkapi fitur pencarian dan pagination untuk navigasi data.</td>
+            </tr>
+        </tbody>
+    </table>
+    <br><br>
+    <h3>D. Halaman Comment/Audit</h3>
+    <p>Halaman untuk melakukan audit case dengan fitur:</p>
+    <img src="images/comment-form.png" alt="HS Forum Comment Form">
+    <table>
+        <thead>
+            <tr>
+                <th>Fitur</th>
+                <th>Deskripsi</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Informasi Case</td>
+                <td>Menampilkan detail lengkap case: ID, topik, gambar, deskripsi awal, staff yang diaudit.</td>
+            </tr>
+            <tr>
+                <td>History Comment</td>
+                <td>Timeline semua komentar sebelumnya dengan timestamp dan nama auditor.</td>
+            </tr>
+            <tr>
+                <td>Update Status Case</td>
+                <td>Dropdown untuk mengubah status: Open → On Progress → Pending → Closed.</td>
+            </tr>
+            <tr>
+                <td>Update Status Kesalahan</td>
+                <td>Pilih tingkat kesalahan: Tidak Bersalah, Low, Medium, High, atau Mistake.</td>
+            </tr>
+            <tr>
+                <td>Upload Gambar Tambahan</td>
+                <td>Mendukung upload multiple gambar sebagai bukti audit (dengan paste Ctrl+V).</td>
+            </tr>
+            <tr>
+                <td>Deskripsi Audit</td>
+                <td>Komentar detail audit menggunakan editor Summernote.</td>
+            </tr>
+        </tbody>
+    </table>
+    <br><br>
+<h3>E. Fitur Khusus: Mistake & LiveChat</h3>
+<p>Dua kategori status kesalahan khusus dengan aturan dan mekanisme otomatis yang berbeda dari status kesalahan reguler.</p>
+<img src="images/mistake-livechat.png" alt="HS Forum Form Mistake Livechat">
+<br>
+<h4>1. Status Kesalahan: Mistake</h4>
+<p>Kategori khusus untuk kesalahan yang disebabkan oleh faktor di luar kendali staff (force majeure atau kesalahan sistem).</p>
+<img src="images/form-mistake.png" alt="HS Forum Form Mistake">
+<table>
+    <thead>
+        <tr>
+            <th>Properti</th>
+            <th>Deskripsi</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Nilai Status</td>
+            <td>Mistake</td>
+        </tr>
+        <tr>
+            <td>Warna Kartu Dashboard</td>
+            <td>Hitam (bg-dark)</td>
+        </tr>
+        <tr>
+            <td>Perilaku Otomatis</td>
+            <td>Ketika status kesalahan diubah ke "Mistake", status case otomatis menjadi <strong>"Topik Close"</strong> dan <strong>tidak dapat diubah</strong> (disabled).</td>
+        </tr>
+        <tr>
+            <td>Dampak KPI</td>
+            <td>Tidak dihitung sebagai kesalahan staff dalam perhitungan pemotongan bonus/KPI.</td>
+        </tr>
+    </tbody>
+</table>
+<br><br>
+
+<h4>2. Status Kesalahan: LiveChat</h4>
+<p>Kategori khusus untuk case yang berkaitan dengan masalah layanan live chat pelanggan.</p>
+<img src="images/forum-livechat.png" alt="HS Forum Form Livechat">
+<img src="images/forum-livechat2.png" alt="HS Forum Form Livechat2">
+
+<h5>A. Kriteria & Validasi</h5>
+<table>
+    <thead>
+        <tr>
+            <th>Aspek</th>
+            <th>Deskripsi</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Syarat Topik</td>
+            <td>Hanya muncul jika judul topik mengandung kata <strong>"Masalah Livechat"</strong> (case-insensitive).</td>
+        </tr>
+        <tr>
+            <td>Validasi</td>
+            <td>Jika auditor memilih status "LiveChat" pada topik yang bukan kategori livechat, sistem akan menampilkan <strong>alert error</strong> dan mengembalikan ke status sebelumnya.</td>
+        </tr>
+        <tr>
+            <td>Nilai Status</td>
+            <td>LiveChat</td>
+        </tr>
+        <tr>
+            <td>Warna Kartu Dashboard</td>
+            <td>Navy (bg-navy)</td>
+        </tr>
+        <tr>
+            <td>Perilaku Otomatis</td>
+            <td>Ketika status kesalahan diubah ke "LiveChat", status case otomatis menjadi <strong>"Topik Close"</strong> dan <strong>tidak dapat diubah</strong>.</td>
+        </tr>
+    </tbody>
+</table>
+<h5>Fitur Multi-Forum (Dual Category)</h5>
+<div style="background: #fff3cd; padding: 15px; border-left: 4px solid #ffc107; margin: 15px 0;">
+    <p style="margin: 0;"><strong>⚠️ PENTING - Dual Category System:</strong></p>
+    <p style="margin: 5px 0 0 0;">Jika case LiveChat ditutup dengan status kesalahan <strong>Low/Medium/High</strong> DAN checkbox sub-kategori di-check, maka case akan muncul di <strong>2 tempat sekaligus</strong>:</p>
+    <ul style="margin: 5px 0 0 20px;">
+        <li>Forum kategori kesalahan sesuai tingkat (Low/Medium/High)</li>
+        <li>Forum khusus Live Chat</li>
+        <li>Dan Terjadi Pemotongan Double</li>
+    </ul>
+</div>
+<br>
+<h5>B. Sub-Kategori LiveChat</h5>
+<p>Setiap case LiveChat harus dikategorikan berdasarkan jenis masalahnya menggunakan checkbox:</p>
+<img src="images/topik-livechat.png" alt="HS Forum Form Topik Livechat">
+
+<table>
+    <thead>
+        <tr>
+            <th>Sub-Kategori</th>
+            <th>Deskripsi</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Masalah Livechat (Durasi)</td>
+            <td>Case terkait durasi respons atau waktu penanganan chat yang tidak sesuai standar.</td>
+        </tr>
+        <tr>
+            <td>Masalah Livechat (Tutur Bahasa)</td>
+            <td>Case terkait penggunaan bahasa, tata krama, atau komunikasi yang tidak profesional.</td>
+        </tr>
+    </tbody>
+</table>
+<br><br>
+<h5>C. Aturan Checkbox Sub-Kategori</h5>
+<table>
+    <thead>
+        <tr>
+            <th>Kondisi</th>
+            <th>Perilaku</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Topik Bukan "Masalah Livechat"</td>
+            <td>Checkbox <strong>hidden</strong></td>
+        </tr>
+        <tr>
+            <td>Pilih Salah Satu Checkbox</td>
+            <td>Checkbox lainnya otomatis <strong>uncheck</strong> (hanya boleh pilih 1).</td>
+        </tr>
+        <tr>
+            <td>Status Kesalahan = "LiveChat"</td>
+            <td>Jika belum ada yang ter-check, sistem otomatis check <strong>"Durasi"</strong> sebagai default.</td>
+        </tr>
+    </tbody>
+</table>
+<br><br>
+<table>
+    <thead>
+        <tr>
+            <th>Kombinasi</th>
+            <th>Hasil</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Status: Tidak Bersalah + Checkbox ✓</td>
+            <td>Hanya masuk <strong>Forum LiveChat</strong></td>
+        </tr>
+        <tr>
+            <td>Status: Low/Med/High + Checkbox ✓</td>
+            <td>Masuk <strong>Forum Kesalahan (Low/Med/High)</strong> + <strong>Forum LiveChat</strong></td>
+        </tr>
+        <tr>
+            <td>Status: Low/Med/High + Checkbox ✗</td>
+            <td>Hanya masuk <strong>Forum Kesalahan (Low/Med/High)</strong></td>
+        </tr>
+        <tr>
+            <td>Status: LiveChat</td>
+            <td>Hanya masuk <strong>Forum LiveChat</strong></td>
+        </tr>
+        <tr>
+            <td>Status: Mistake</td>
+            <td>Hanya masuk <strong>Forum Mistake</strong></td>
+        </tr>
+    </tbody>
+</table>
+<br><br>
+<h5>E. Workflow Penggunaan</h5>
+<table>
+    <thead>
+        <tr>
+            <th style="width: 120px;">Langkah</th>
+            <th>Deskripsi</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>1. Buka Case</strong></td>
+            <td>Auditor membuka case dengan topik "Masalah Livechat"</td>
+        </tr>
+        <tr>
+            <td><strong>2. Tentukan Status Kesalahan</strong></td>
+            <td>
+                <strong>Jika kesalahan staff:</strong> Pilih Low/Medium/High<br>
+                <strong>Jika tidak bersalah:</strong> Pilih Tidak Bersalah<br>
+                <strong>Jika masalah teknis:</strong> Pilih LiveChat (6)
+            </td>
+        </tr>
+        <tr>
+            <td><strong>3. Ubah Status Case</strong></td>
+            <td>Ubah status case menjadi "Topik Close"</td>
+        </tr>
+        <tr>
+            <td><strong>4. Pilih Sub-Kategori</strong></td>
+            <td>
+                <strong>✓ Durasi:</strong> Jika terkait waktu respons<br>
+                <strong>✓ Tutur Bahasa:</strong> Jika terkait komunikasi
+            </td>
+        </tr>
+        <tr>
+            <td><strong>5. Submit</strong></td>
+            <td>Klik tombol "Simpan" untuk menyimpan perubahan</td>
+        </tr>
+    </tbody>
+</table>
+<br>
+<p class="text-muted"><em>Catatan: Fitur hint otomatis akan muncul di halaman audit untuk membantu auditor memahami mekanisme dual category ini.</em></p>
+</section>
+
+        <hr>
+
+<section id="HSForum-Datalama">
+    <h2>HS Forum (Data Lama)</h2>
+    <img src="images/forum-datalama.png" alt="HS Forum Data Lama">
+    <p>Menu HS Forum (Data Lama) adalah arsip untuk melihat case audit yang sudah ditutup dari <strong>periode sebelumnya</strong> (bukan periode aktif tahun ini). Fitur ini berguna untuk review history dan tracking performa staff di periode lama.</p>
+    <br>
+    <h3>A. Dashboard Kategori Data Lama</h3>
+    <p>Menampilkan ringkasan case yang sudah ditutup dari periode sebelumnya, dikelompokkan berdasarkan status kesalahan:</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Kategori</th>
+                <th>Deskripsi</th>
+                <th>Warna Kartu</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Closed Cases (Tidak Bersalah)</td>
+                <td>Case yang ditutup dengan hasil staff tidak melakukan kesalahan.</td>
+                <td>Info (Biru)</td>
+            </tr>
+            <tr>
+                <td>Closed Cases Kesalahan (Low)</td>
+                <td>Case dengan tingkat kesalahan rendah dari periode lama.</td>
+                <td>Hijau</td>
+            </tr>
+            <tr>
+                <td>Closed Cases Kesalahan (Medium)</td>
+                <td>Case dengan tingkat kesalahan sedang dari periode lama.</td>
+                <td>Kuning</td>
+            </tr>
+            <tr>
+                <td>Closed Cases Kesalahan (High)</td>
+                <td>Case dengan tingkat kesalahan tinggi dari periode lama.</td>
+                <td>Merah</td>
+            </tr>
+            <tr>
+                <td>Mistake Cases</td>
+                <td>Case yang dikategorikan sebagai kesalahan sistem dari periode lama.</td>
+                <td>Hitam</td>
+            </tr>
+            <tr>
+                <td>Live Chat</td>
+                <td>Case khusus live chat dari periode lama.</td>
+                <td>Navy</td>
+            </tr>
+        </tbody>
+    </table>
+    <br><br>
+    <h3>B. Kriteria Data Lama</h3>
+    <p>Case yang muncul di menu ini memenuhi kriteria berikut:</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Kriteria</th>
+                <th>Nilai</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Status Case</td>
+                <td>Closed/Ditutup</td>
+            </tr>
+            <tr>
+                <td>Periode</td>
+                <td><strong>Bukan</strong> periode aktif tahun berjalan (hanya periode sebelumnya)</td>
+            </tr>
+            <tr>
+                <td>Staff</td>
+                <td>Hanya menampilkan case milik staff yang login </td>
+            </tr>
+            <tr>
+                <td>Status Data</td>
+                <td>Tidak dihapus </td>
+            </tr>
+        </tbody>
+    </table>
+    <br><br>
+    <h3>C. Fitur di Halaman Detail Kategori</h3>
+    <p>Setiap kategori memiliki halaman tabel dengan fitur:</p>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 180px;">Fitur</th>
+                <th>Deskripsi</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Tabel Data</strong></td>
+                <td>Menampilkan: Case ID, Topik, Situs, ID Staff, Gambar, Tanggal Topik, Periode Topik, Status Topik, ID Auditor.</td>
+            </tr>
+            <tr>
+                <td><strong>Filter Periode</strong></td>
+                <td>Dropdown untuk memfilter case berdasarkan periode tertentu (format: YYYYP, contoh: 20241 = Tahun 2024 Periode 1).</td>
+            </tr>
+            <tr>
+                <td><strong>Pagination</strong></td>
+                <td>Pilihan jumlah data per halaman: 10, 25, 50, 100, 250, 500, atau Show All.</td>
+            </tr>
+            <tr>
+                <td><strong>Details (Info)</strong></td>
+                <td>Tombol untuk melihat detail lengkap case termasuk seluruh history komentar audit. <em>(Read-only, tidak bisa diubah)</em></td>
+            </tr>
+            <tr>
+                <td><strong>Auto Refresh</strong></td>
+                <td>Tabel menggunakan DataTables dengan loading otomatis saat pertama kali dibuka.</td>
+            </tr>
+        </tbody>
+    </table>
+    <br><br>
+    <h3>D. Perbedaan dengan Data Periode Aktif</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Aspek</th>
+                <th>Data Lama</th>
+                <th>Data Periode Aktif</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Periode</td>
+                <td>Periode sebelumnya (tahun lalu atau periode lalu)</td>
+                <td>Periode aktif tahun berjalan</td>
+            </tr>
+            <tr>
+                <td>Aksi</td>
+                <td>Hanya <strong>View/Details</strong> (read-only)</td>
+                <td>Edit, Comment, Recovery (jika ada akses)</td>
+            </tr>
+            <tr>
+                <td>Tujuan</td>
+                <td>Arsip & review history</td>
+                <td>Manajemen case aktif</td>
+            </tr>
+            <tr>
+                <td>Dampak KPI</td>
+                <td>Tidak mempengaruhi perhitungan KPI periode sekarang</td>
+                <td>Mempengaruhi KPI periode aktif</td>
+            </tr>
+        </tbody>
+    </table>
+    <br><br>
+    <h3>E. Cara Penggunaan</h3>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 120px;">Langkah</th>
+                <th>Deskripsi</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>1. Akses Menu</strong></td>
+                <td>Buka menu "HS Forum (Data Lama)" dari sidebar atau navigasi utama.</td>
+            </tr>
+            <tr>
+                <td><strong>2. Pilih Kategori</strong></td>
+                <td>Klik salah satu kartu kategori (Tidak Bersalah, Low, Medium, High, Mistake, atau LiveChat) untuk melihat detail data.</td>
+            </tr>
+            <tr>
+                <td><strong>3. Filter (Opsional)</strong></td>
+                <td>Gunakan dropdown filter periode untuk menyaring data berdasarkan periode tertentu.</td>
+            </tr>
+            <tr>
+                <td><strong>4. Lihat Detail</strong></td>
+                <td>Klik tombol "Details" pada baris case untuk melihat informasi lengkap termasuk seluruh history audit dan komentar.</td>
+            </tr>
+        </tbody>
+    </table>
+    <br>
+    <p class="text-muted"><em>Catatan: Menu ini bersifat read-only (hanya bisa dilihat). Untuk mengubah atau mengelola case aktif, gunakan menu "HS Forum" utama atau "HS Forum (Auditor & Admin)".</em></p>
+    <br><br>
+<h3>F. Mekanisme Pengisian Data (Otomatis)</h3>
+<p>Data lama <strong>terisi secara otomatis</strong> tanpa perlu intervensi manual. Berikut penjelasan mekanismenya:</p>
+<h4>1. Sistem Periode Otomatis</h4>
+<table>
+    <thead>
+        <tr>
+            <th style="width: 160px;">Aspek</th>
+            <th>Penjelasan</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>Periode Aktif</strong></td>
+            <td>Sistem secara otomatis mendeteksi periode aktif tahun berjalan berdasarkan data terbaru di database (mengambil periode dengan digit tertinggi di tahun yang sama).</td>
+        </tr>
+        <tr>
+            <td><strong>Filtering Otomatis</strong></td>
+            <td>Menu "Data Lama" menampilkan case dengan kondisi: <code>periode != periode_aktif</code></td>
+        </tr>
+        <tr>
+            <td><strong>Tidak Ada Migrasi</strong></td>
+            <td>Data <strong>TIDAK dipindahkan</strong> ke tabel lain. Semua case tetap di tabel yang sama, hanya cara filternya yang berbeda.</td>
+        </tr>
+    </tbody>
+</table>
+<br>
+<h4>2. Contoh Skenario</h4>
+<table>
+    <thead>
+        <tr>
+            <th>Waktu</th>
+            <th>Periode Aktif</th>
+            <th>Yang Tampil di "Data Lama"</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>Januari - Juni 2025</strong></td>
+            <td>20251 (Tahun 2025 Periode 1)</td>
+            <td>Semua case closed dari: 20241, 20242, 20231, 20232, dst.</td>
+        </tr>
+        <tr>
+            <td><strong>Juli - Desember 2025</strong></td>
+            <td>20252 (Tahun 2025 Periode 2)</td>
+            <td>Semua case closed dari: 20251, 20241, 20242, 20231, dst.</td>
+        </tr>
+        <tr>
+            <td><strong>Januari 2026</strong></td>
+            <td>20261 (Tahun 2026 Periode 1)</td>
+            <td>Semua case closed dari: 20252, 20251, 20241, 20231, dst.</td>
+        </tr>
+    </tbody>
+</table>
+<br>
+<h4>3. Alur Perpindahan Data</h4>
+<table>
+    <thead>
+        <tr>
+            <th style="width: 100px;">Tahap</th>
+            <th>Proses</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>Step 1</strong></td>
+            <td>Auditor membuat case baru → Case masuk dengan periode aktif saat ini</td>
+        </tr>
+        <tr>
+            <td><strong>Step 2</strong></td>
+            <td>Case diaudit dan ditutup (status = Closed) → Case tersimpan dengan periode aktif</td>
+        </tr>
+        <tr>
+            <td><strong>Step 3</strong></td>
+            <td>Case tampil di menu "HS Forum" utama → Masih bisa di-recovery atau diedit (jika ada akses)</td>
+        </tr>
+        <tr>
+            <td><strong>Step 4</strong></td>
+            <td><strong>Periode berganti</strong> (misal dari Periode 1 ke Periode 2) → Sistem update periode aktif</td>
+        </tr>
+        <tr>
+            <td><strong>Step 5</strong></td>
+            <td>Case dengan periode lama <strong>otomatis pindah</strong> tampilan ke menu "HS Forum (Data Lama)"</td>
+        </tr>
+    </tbody>
+</table>
+
+</section>
+
+        <hr>
+
+<section id="HSForum-OP">
+    <h2>HS Forum (OP - Operator)</h2>
+    <img src="images/hs-forum-op.png" alt="HS Forum Operator">
+    <p>Menu khusus <strong>Operator</strong> untuk memantau dan mengelola case audit dari staff di situs yang menjadi tanggung jawab mereka. Operator memiliki akses lebih luas dibanding staff biasa, dengan kemampuan melihat case dari multiple staff dalam situs yang sama.</p>
+    <br>
+    <h3>A. Perbedaan HS Forum (OP) dengan HS Forum Biasa</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Aspek</th>
+                <th>HS Forum (Staff Biasa)</th>
+                <th>HS Forum (OP - Operator)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Akses Data</td>
+                <td>Hanya case milik diri sendiri </td>
+                <td>Semua case dari staff di situs yang di-handle</td>
+            </tr>
+            <tr>
+                <td>Jabatan</td>
+                <td>Semua jabatan kecuali Operator</td>
+                <td>Operator</td>
+            </tr>
+            <tr>
+                <td>Scope Staff</td>
+                <td>Individual</td>
+                <td>Multi-staff (jabatan: CS, CS Leader, Admin, Operator, OP Leader)</td>
+            </tr>
+            <tr>
+                <td>Fitur Tambahan</td>
+                <td>-</td>
+                <td>Dashboard statistik situs & absensi real-time</td>
+            </tr>
+        </tbody>
+    </table>
+    <br><br>
+    <h3>B. Dashboard Kategori Case</h3>
+    <p>Dashboard menampilkan ringkasan case dari semua staff di situs yang di-handle operator:</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Kategori</th>
+                <th>Deskripsi</th>
+                <th>Warna Kartu</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Open Cases</td>
+                <td>Case baru yang belum diproses auditor.</td>
+                <td>Primary (Biru Tua)</td>
+            </tr>
+            <tr>
+                <td>On Progress (Belum Ditentukan)</td>
+                <td>Case sedang dalam audit, status kesalahan belum ditentukan.</td>
+                <td>Secondary (Abu-abu)</td>
+            </tr>
+            <tr>
+                <td>On Progress (Tidak Bersalah)</td>
+                <td>Case dalam audit dengan hasil sementara: staff tidak bersalah.</td>
+                <td>Info (Biru Muda)</td>
+            </tr>
+            <tr>
+                <td>On Progress (Bersalah)</td>
+                <td>Case dalam audit dengan hasil sementara: staff bersalah (Low/Med/High).</td>
+                <td>Warning (Kuning)</td>
+            </tr>
+            <tr>
+                <td>Pending Cases</td>
+                <td>Case yang ditunda sementara, menunggu informasi tambahan.</td>
+                <td>Warning (Oranye)</td>
+            </tr>
+            <tr>
+                <td>Closed (Tidak Bersalah)</td>
+                <td>Case ditutup dengan hasil: staff tidak melakukan kesalahan.</td>
+                <td>Info (Biru)</td>
+            </tr>
+            <tr>
+                <td>Closed (Low)</td>
+                <td>Case ditutup dengan tingkat kesalahan rendah.</td>
+                <td>Success (Hijau)</td>
+            </tr>
+            <tr>
+                <td>Closed (Medium)</td>
+                <td>Case ditutup dengan tingkat kesalahan sedang.</td>
+                <td>Warning (Kuning)</td>
+            </tr>
+            <tr>
+                <td>Closed (High)</td>
+                <td>Case ditutup dengan tingkat kesalahan tinggi.</td>
+                <td>Danger (Merah)</td>
+            </tr>
+            <tr>
+                <td>Mistake Cases</td>
+                <td>Case yang dikategorikan sebagai kesalahan sistem/force majeure.</td>
+                <td>Dark (Hitam)</td>
+            </tr>
+            <tr>
+                <td>Live Chat</td>
+                <td>Case khusus terkait masalah layanan live chat.</td>
+                <td>Navy</td>
+            </tr>
+        </tbody>
+    </table>
+    <br><br>
+    <h3>C. Dashboard Statistik Real-Time (Khusus OP)</h3>
+    <p>Operator memiliki akses ke dashboard statistik tambahan yang menampilkan informasi operasional:</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Statistik</th>
+                <th>Deskripsi</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Total Situs</strong></td>
+                <td>Jumlah situs yang menjadi tanggung jawab operator.</td>
+            </tr>
+            <tr>
+                <td><strong>Total Staff</strong></td>
+                <td>Jumlah staff aktif yang bekerja di situs-situs yang di-handle operator.</td>
+            </tr>
+            <tr>
+                <td><strong>Absensi Hari Ini</strong></td>
+                <td>Jumlah staff yang sudah melakukan absensi pada hari berjalan (update real-time).</td>
+            </tr>
+        </tbody>
+    </table>
+    <br><br>
+    <h3>D. Filter Situs (Multi-Select)</h3>
+    <p>Operator dapat memfilter data berdasarkan situs tertentu:</p>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 150px;">Fitur</th>
+                <th>Deskripsi</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Dropdown Situs</strong></td>
+                <td>Menampilkan daftar situs yang menjadi akses operator. Operator dapat memilih satu atau beberapa situs untuk melihat case spesifik.</td>
+            </tr>
+            <tr>
+                <td><strong>Filter Otomatis</strong></td>
+                <td>Hanya menampilkan case dari staff yang bekerja di situs yang dipilih.</td>
+            </tr>
+            <tr>
+                <td><strong>Multi-Site Staff</strong></td>
+                <td>Jika staff bekerja di beberapa situs sekaligus, sistem akan menampilkan staff tersebut jika salah satu situsnya dipilih.</td>
+            </tr>
+        </tbody>
+    </table>
+    <br><br>
+    <h3>E. Fitur Tabel Data</h3>
+    <p>Setiap kategori memiliki tabel dengan fitur lengkap:</p>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 180px;">Fitur</th>
+                <th>Deskripsi</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Kolom Data</strong></td>
+                <td>Topik ID, Topik, Situs, ID Staff, Gambar Topik, Tanggal Topik, Status Topik, ID Auditor.</td>
+            </tr>
+            <tr>
+                <td><strong>Search (Pencarian)</strong></td>
+                <td>Pencarian otomatis di semua kolom untuk menemukan case tertentu.</td>
+            </tr>
+            <tr>
+                <td><strong>Pagination</strong></td>
+                <td>Pilihan: 10, 25, 50, 100, 250, 500, atau Show All data per halaman.</td>
+            </tr>
+            <tr>
+                <td><strong>Sorting</strong></td>
+                <td>Klik header kolom untuk mengurutkan data ascending/descending.</td>
+            </tr>
+            <tr>
+                <td><strong>Comment</strong></td>
+                <td>Tombol untuk menambahkan komentar pada case yang masih aktif (Open/On Progress/Pending).</td>
+            </tr>
+            <tr>
+                <td><strong>Details</strong></td>
+                <td>Tombol untuk melihat detail lengkap case termasuk seluruh history audit.</td>
+            </tr>
+        </tbody>
+    </table>
+    <br><br>
+    <h3>F. Akses Staff yang Dikelola Operator</h3>
+    <p>Operator dapat melihat case dari staff dengan jabatan berikut:</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Nama Jabatan</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Kapten Kasir</td>
+            </tr>
+            <tr>
+                <td>Kasir</td>
+            </tr>
+            <tr>
+                <td>Kasir Local</td>
+            </tr>
+            <tr>
+                <td>CS (Customer Service)</td>
+            </tr>
+        </tbody>
+    </table>
+    <br><br>
+    <h3>G. Cara Penggunaan</h3>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 120px;">Langkah</th>
+                <th>Deskripsi</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>1. Akses Menu</strong></td>
+                <td>Buka menu "HS Forum (OP)" dari sidebar. Menu ini <strong>hanya muncul untuk user dengan jabatan Operator</strong>.</td>
+            </tr>
+            <tr>
+                <td><strong>2. Lihat Dashboard</strong></td>
+                <td>Dashboard menampilkan ringkasan case dari semua staff di situs yang Anda handle, plus statistik real-time.</td>
+            </tr>
+            <tr>
+                <td><strong>3. Pilih Kategori</strong></td>
+                <td>Klik salah satu kartu kategori untuk melihat tabel detail case.</td>
+            </tr>
+            <tr>
+                <td><strong>4. Filter (Opsional)</strong></td>
+                <td>Gunakan dropdown filter situs untuk menyaring data berdasarkan situs tertentu.</td>
+            </tr>
+            <tr>
+                <td><strong>5. Kelola Case</strong></td>
+                <td>
+                    <strong>Comment:</strong> Tambahkan komentar pada case aktif<br>
+                    <strong>Details:</strong> Lihat detail lengkap dengan history audit
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <br>
+    <p class="text-muted"><em>Catatan: Menu HS Forum (OP) dirancang khusus untuk memudahkan operator dalam monitoring dan supervisi case audit di level situs. Operator tidak bisa membuat case baru, hanya bisa melihat dan mengelola case yang sudah dibuat oleh staff.</em></p>
+</section>
+
+        <hr>
+
+<section id="HRD-Management-Grafik">
+    <h2>HRD Management - View Grafik</h2>
+    <img src="images/hrd-management.png" alt="HRD Grafik Management">
+    <p>Menu View Grafik menyediakan visualisasi data absensi staff melalui 4 tab utama: <strong>GRAFIK</strong>,
+        <strong>COMPARE PERIODE 1 & 2</strong>, <strong>TAMBAH ABSENSI</strong>, dan <strong>JADWAL KAPTEN</strong>.
+        Semua grafik bersifat interaktif dan dapat diklik untuk melihat detail data.</p>
+            <img src="images/navtabs-hrd.png" alt="HRD Navtabs">
+
+        <br>
+    <h3>Tab 1: GRAFIK (4 Kotak Visualisasi)</h3>
+    <p>Anda dapat melakukan tindakan berikut untuk menganalisis data absensi:</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Aksi</th>
+                <th>Deskripsi</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Klik Bar Chart Periode</td>
+                <td>
+                    Klik pada bar chart "DATA SIGN PERIODE" (kotak kiri atas) untuk melihat detail absensi per status
+                    (Telat/Sakit/Izin/Tanpa Kabar/Cuti) dalam bulan tertentu. Modal akan menampilkan DataTable dengan
+                    info lengkap: ID Admin, Nama Staff, Situs, Tanggal, Status, Periode Cuti, dan Remarks.
+                </td>
+            </tr>
+            <tr>
+                <td>Klik Chart Hari Ini</td>
+                <td>
+                    Klik pada horizontal bar "HARI INI" (kotak kanan atas) untuk melihat detail absensi real-time hari
+                    ini berdasarkan status tertentu.
+                </td>
+            </tr>
+            <tr>
+                <td>Klik Chart Bulan Berjalan</td>
+                <td>
+                    Klik pada bar chart "DATA SIGN BULAN" (kotak kiri bawah) untuk melihat detail absensi bulan berjalan
+                    per status.
+                </td>
+            </tr>
+            <tr>
+                <td>Klik Pie Chart Situs</td>
+                <td>
+                    Klik pada segment "DIAGRAM DATA PERIODE" (kotak kanan bawah) untuk melihat semua data absensi dari
+                    situs tertentu dalam 6 bulan periode. Tooltip menampilkan breakdown detail per status (Telat, Sakit,
+                    Izin, Tanpa Kabar, Cuti).
+                </td>
+            </tr>
+            <tr>
+                <td>Filter Periode (Dropdown)</td>
+                <td>
+                    Gunakan dropdown "Periode 1" atau "Periode 2" pada chart bar periode dan pie chart untuk mengubah
+                    rentang data yang ditampilkan. Periode 1 biasanya Jan-Jun, Periode 2 Jul-Des (sesuai setting).
+                </td>
+            </tr>
+            <tr>
+                <td>Search & Sort di Modal</td>
+                <td>
+                    Setelah modal detail terbuka, gunakan search box untuk filter data atau klik header kolom untuk
+                    sorting. Modal menggunakan DataTable dengan paging (10 data per halaman).
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <br>
+    <h3>Tab 2: COMPARE PERIODE 1 & 2</h3>
+    <p>Anda dapat melakukan tindakan berikut untuk membandingkan data antar periode:</p>
+    <img src="images/compare-grafik-periode.png" alt="HRD Grafik Compare Management">
+    <table>
+        <thead>
+            <tr>
+                <th>Aksi</th>
+                <th>Deskripsi</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Pilih Tahun Perbandingan</td>
+                <td>
+                    Gunakan dropdown tahun untuk memilih tahun mana yang ingin dibandingkan. Sistem akan menampilkan 2
+                    grafik side-by-side (Periode 1 vs Periode 2) beserta pie chart distribusi per periode.
+                </td>
+            </tr>
+            <tr>
+                <td>Klik Chart untuk Detail</td>
+                <td>
+                    Sama seperti Tab GRAFIK, semua chart di tab Compare juga interaktif. Klik bar/segment untuk melihat
+                    detail data periode tersebut.
+                </td>
+                <td>-</td>
+            </tr>
+        </tbody>
+    </table>
+    <br>
+    <h3>Tab 3: TAMBAH ABSENSI (OP)</h3>
+    <img src="images/Tambah-absensi-OP.png" alt="HRD Tambah Absensi Management">
+    <p><strong>Catatan:</strong> Tab ini hanya muncul jika user memiliki akses menu (Manage Absensi).</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Aksi</th>
+                <th>Deskripsi</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Pilih Situs (Multi-Select)</td>
+                <td>
+                    Gunakan dropdown multi-select untuk memilih satu atau beberapa situs. Sistem menggunakan library
+                    Choices.js untuk pengalaman user yang lebih baik. Setelah situs dipilih, daftar staff akan otomatis
+                    dimuat.
+                </td>
+            </tr>
+            <tr>
+                <td>Klik Staff Pill</td>
+                <td>
+                    Setelah situs dipilih, staff ditampilkan dalam bentuk "pill" (kotak nama). Klik pada pill staff
+                    untuk membuka modal input absensi. Sistem otomatis mengambil semua situs tempat staff tersebut
+                    bekerja (berdasarkan email) untuk fleksibilitas input.
+                </td>
+            </tr>
+            <tr>
+                <td>Search Staff</td>
+                <td>
+                    Gunakan search box untuk filter staff berdasarkan nama atau ID. Filter bekerja secara real-time
+                    tanpa reload.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Input Absensi (Modal)</td>
+                <td>
+                    Di modal, pilih status kehadiran (Telat/Sakit/Izin/Tanpa Kabar/Cuti), set tanggal, upload gambar
+                    (opsional), dan isi remarks (wajib). Sistem auto-validasi: untuk status Cuti, range tanggal otomatis
+                    muncul. Paste gambar dari clipboard juga didukung (Ctrl+V).
+                </td>
+            </tr>
+            <tr>
+                <td>Paste Gambar (Ctrl+V)</td>
+                <td>
+                    Saat modal terbuka, tekan Ctrl+V untuk paste gambar dari clipboard langsung ke input file. Fitur ini
+                    menggunakan Dropify untuk preview gambar.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Lihat Detail Absensi</td>
+                <td>
+                    Klik tombol "LIST DETAIL ABSENSI" untuk melihat semua data absensi dari situs yang dipilih dalam
+                    DataTable. Modal menampilkan 10 kolom: No, ID Admin, Nama Staff, Nama Situs, Tanggal, Status,
+                    Special, Periode Cuti, Image, dan Remarks. Klik thumbnail gambar untuk preview ukuran penuh.
+                </td>
+            </tr>
+            <tr>
+                <td>Preview Gambar Absensi</td>
+                <td>
+                    Klik thumbnail gambar di kolom "Image" untuk membuka modal preview ukuran penuh. Modal otomatis
+                    menyesuaikan ukuran gambar (max-height: 90vh).
+                </td>
+                <td>-</td>
+            </tr>
+        </tbody>
+    </table>
+    <br>
+    <h3>Tab 4: JADWAL KAPTEN</h3>
+    <img src="images/Tambah-jadwalkapten-op.png" alt="HRD Tambah Jadwal Kapten">
+    <p>Mengelola jadwal shift untuk posisi Kapten (id_jabatan=6) dan Wakil Kapten (id_jabatan=7) dengan sistem
+        dual-table view dan dynamic shift entry.</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Aksi</th>
+                <th>Deskripsi</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>View Staff List (Tabel Luar)</td>
+                <td>
+                    Tampilan awal menampilkan daftar semua staff dengan jabatan Kapten/Wakil Kapten. Kolom: No, Nama
+                    Staff, Situs, Aksi. Klik tombol <i class="fas fa-eye"></i> untuk melihat detail jadwal staff
+                    tersebut.
+                </td>
+            </tr>
+            <tr>
+                <td>View Schedule Detail (Tabel Dalam)</td>
+                <td>
+                    Setelah klik staff, tampilan beralih ke tabel detail jadwal. Menampilkan semua jadwal yang pernah
+                    dibuat untuk staff tersebut dengan kolom: No, Nama Staff, Periode, Tahun, Bulan, Aksi. Tombol
+                    "Kembali" untuk kembali ke daftar staff.
+                </td>
+            </tr>
+            <tr>
+                <td>Tambah Jadwal (Modal)</td>
+                <td>
+                    Klik tombol "+ Tambah Jadwal", pilih staff dari DataTable, lalu klik tombol <i
+                        class="fas fa-plus"></i>. Modal akan terbuka dengan form: Nama Staff (readonly), Situs
+                    (readonly), Jabatan (auto-detect: Kapten/Wakil Kapten), Pilih Tahun & Bulan (dropdown), dan Dynamic
+                    Shift Entry System.
+                </td>
+            </tr>
+            <tr>
+                <td>Dynamic Shift Entry System</td>
+                <td>
+                    Klik "Tambah Shift" untuk menambah entry jadwal. Setiap entry berisi: Dari Tanggal, Sampai Tanggal
+                    (untuk range shift berturut-turut), Toggle 8jam/12jam, dan Dropdown shift. <strong>Shift 8
+                        jam:</strong> Pagi (08:45→16:45), Sore (16:45→00:45+1), Malam (00:45+1→08:45+1). <strong>Shift
+                        12 jam:</strong> Pagi12 (08:00→20:00), Malam12 (20:00→08:00+1). Sistem otomatis meng-handle
+                    offset hari untuk shift overnight.
+                </td>
+            </tr>
+            <tr>
+                <td>Toggle Shift Type (8jam/12jam)</td>
+                <td>
+                    Setiap entry memiliki toggle button untuk switch antara shift 8 jam dan 12 jam. Dropdown shift akan
+                    otomatis berubah menampilkan opsi yang sesuai. Sistem mendukung mixed shift (kombinasi 8 jam dan 12
+                    jam dalam satu bulan).
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Validasi Overlap Tanggal</td>
+                <td>
+                    Sistem real-time mendeteksi jika ada tanggal yang overlap/duplikat antar entry. Entry yang overlap
+                    akan ditandai dengan border merah, dan warning ditampilkan di bawah daftar entry. User tidak bisa
+                    simpan selama masih ada overlap.
+                </td>
+            </tr>
+            <tr>
+                <td>Validasi Bulan/Tahun</td>
+                <td>
+                    Semua tanggal dalam shift entry HARUS berada dalam bulan dan tahun yang dipilih. Jika ada tanggal di
+                    luar range, sistem akan menampilkan error dan mencegah penyimpanan. Contoh: Jika pilih "Januari
+                    2025", tanggal harus antara 2025-01-01 sampai 2025-01-31.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Validasi Duplikat Record</td>
+                <td>
+                    Sistem mencegah duplikasi: satu staff hanya boleh punya SATU jadwal per kombinasi situs-bulan-tahun.
+                    Jika mencoba create record yang sudah ada, sistem akan error dan menyarankan untuk edit record yang
+                    ada.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Auto-Detect Periode</td>
+                <td>
+                    Periode (dari tabel <code>tbhs_setting_periode</code>) otomatis ditentukan berdasarkan tanggal dalam
+                    jadwal. User tidak perlu manual pilih periode. Sistem akan cari periode yang sesuai dengan tanggal
+                    pertama dalam jadwal.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Edit Jadwal</td>
+                <td>
+                    Klik tombol <i class="fas fa-edit"></i> pada row jadwal. Modal akan terbuka dengan data jadwal yang
+                    sudah ada. Sistem akan parse JSON jadwal dan mengelompokkan tanggal consecutive dengan shift yang
+                    sama menjadi range entry. Contoh: Jika ada Pagi untuk 2025-01-01, 2025-01-02, 2025-01-03, akan
+                    ditampilkan sebagai 1 entry dengan range "01-01" sampai "01-03".
+                </td>
+            </tr>
+            <tr>
+                <td>Hapus Shift Entry</td>
+                <td>
+                    Klik tombol <i class="fas fa-trash"></i> merah di entry untuk menghapus. Sistem akan konfirmasi
+                    dengan detail shift yang akan dihapus sebelum benar-benar menghapus dari daftar.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Lihat Badge Shift Count</td>
+                <td>
+                    Di tabel Schedule Detail, kolom "Aksi" menampilkan badge dengan breakdown count per shift. Contoh
+                    untuk shift 8 jam: <span class="badge badge-secondary">8 Jam</span> | Pagi: 10, Sore: 8, Malam: 12.
+                    Untuk shift 12 jam: <span class="badge badge-info">12 Jam</span> | Pagi12: 15, Malam12: 15.
+                </td>
+                <td>-</td>
+            </tr>
+        </tbody>
+    </table>
+    <h3>Catatan Umum</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Fitur</th>
+                <th>Keterangan</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Auto-Filter Situs</td>
+                <td>Sistem otomatis memfilter data berdasarkan akses user (ALL SITE, Single Site, atau Multi Site).</td>
+            </tr>
+            <tr>
+                <td>Periode Dinamis</td>
+                <td>Label periode (bulan dari-ke) ditentukan oleh tabel <code>tbhs_setting_periode</code> dan bisa
+                    fleksibel (tidak harus Jan-Jun atau Jul-Des).</td>
+            </tr>
+            <tr>
+                <td>Status Absensi</td>
+                <td>🟡 Telat, 🔵 Sakit, 🔷 Izin, 🔴 Tanpa Kabar, 🟢 Cuti.</td>
+            </tr>
+            <tr>
+                <td>Chart Library</td>
+                <td>Menggunakan Chart.js untuk rendering semua grafik.</td>
+            </tr>
+            <tr>
+                <td>Real-Time</td>
+                <td>Data diambil langsung dari database tanpa caching.</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+        <hr>
+
+<section id="HRD-Management-Absensi">
+    <h2>HRD Management - View +Tambah Absensi</h2>
+    <img src="images/tambah-absensi.png" alt="HRD Tambah Absensi">
+    <p>Halaman untuk mencatat dan mengelola absensi staff secara manual. Setiap perubahan data absensi akan otomatis
+        mempengaruhi perhitungan bonus KPI staff.</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Aksi</th>
+                <th>Deskripsi</th>
+                <th style="width: 80px; text-align: center;">Contoh</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Lihat Daftar Staff</td>
+                <td>
+                    Menampilkan semua staff dalam tabel. Staff yang memiliki email sama akan digabung menjadi satu
+                    baris. Tabel menampilkan: Nomor Urut, ID Admin, Nama Staff, Situs, dan 3 tombol aksi.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Tambah Absensi (Tombol Hijau +)</td>
+                <td>
+                    Klik tombol <i class="fas fa-plus-circle" style="color: #28a745;"></i> untuk menambah data absensi
+                    baru. Isi form: Pilih status (Telat/Sakit/Izin/Tanpa Kabar/Cuti), Tanggal (maksimal hari ini),
+                    Upload foto (opsional), dan Catatan (wajib diisi). Ada checkbox "Special" untuk Sakit/Izin yang
+                    tidak akan mengurangi KPI.
+                </td>
+                <td>
+                    <button class="img-trigger-btn" title="Lihat Contoh Gambar"
+                        data-src="images/modal-absensi.png">
+                        <i class="fa-solid fa-image"></i>
+                    </button>
+                </td>
+            </tr>
+            <tr>
+                <td>Edit Absensi (Tombol Kuning Pensil)</td>
+                <td>
+                    Klik tombol <i class="fas fa-pencil" style="color: #ffc107;"></i> untuk melihat daftar absensi 7
+                    hari terakhir. Dari sini Anda bisa klik tombol pensil untuk edit atau tombol tempat sampah <i
+                        class="fas fa-trash" style="color: #dc3545;"></i> untuk menghapus data absensi.
+                </td>
+                <td>
+                    <button class="img-trigger-btn" title="Lihat Contoh Gambar"
+                        data-src="images/modal-edit-absensi.png">
+                        <i class="fa-solid fa-image"></i>
+                    </button>
+                </td>
+            </tr>
+            <tr>
+                <td>Lihat Riwayat Lengkap (Tombol Biru Info)</td>
+                <td>
+                    Klik tombol <i class="fas fa-info-circle" style="color: #17a2b8;"></i> untuk melihat SEMUA riwayat
+                    absensi staff dari awal sampai sekarang. Anda bisa mencari, mengurutkan, dan melihat detail lengkap.
+                </td>
+                <td>
+                    <button class="img-trigger-btn" title="Lihat Contoh Gambar"
+                        data-src="images/detail-modal-absensi.png">
+                        <i class="fa-solid fa-image"></i>
+                    </button>
+                </td>
+            </tr>
+            <tr>
+                <td>Generate Absensi (Tombol di Header)</td>
+                <td>
+                    Klik tombol "Generate Absensi" untuk membuat ringkasan absensi semua staff dalam periode aktif.
+                    Ringkasan ini digunakan untuk perhitungan bonus KPI otomatis.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Paste Gambar (Ctrl+V)</td>
+                <td>
+                    Saat form tambah/edit absensi terbuka, tekan Ctrl+V untuk menempelkan gambar screenshot dari
+                    clipboard. Gambar langsung muncul di preview - sangat praktis untuk paste foto absensi.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Input Tanggal Cuti</td>
+                <td>
+                    Saat memilih status "CUTI", form tanggal cuti otomatis muncul. Isi tanggal mulai dan tanggal selesai
+                    cuti. Tanggal selesai harus sama atau lebih besar dari tanggal mulai.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Checkbox "Special"</td>
+                <td>
+                    Checkbox "Special" hanya bisa dicentang untuk status SAKIT atau IZIN. Jika dicentang, absensi ini
+                    TIDAK akan mengurangi bonus KPI staff. Gunakan untuk kasus khusus seperti force majeure. Di tabel
+                    akan muncul huruf "S" jika special.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Peringatan Data Duplikat</td>
+                <td>
+                    Sebelum menyimpan absensi baru, sistem akan mengecek apakah sudah ada data dengan nama dan tanggal
+                    yang sama. Jika ada, muncul konfirmasi: "Data sudah ada, tetap simpan?" - Anda bisa pilih Ya atau
+                    Batal.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Lihat Gambar Besar</td>
+                <td>
+                    Klik gambar kecil (thumbnail) di kolom "Gambar" untuk melihat gambar dalam ukuran penuh. Gambar akan
+                    tampil fullscreen, klik tombol X di pojok kanan atas untuk menutup.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Upload Foto Absensi</td>
+                <td>
+                    Anda bisa upload foto bukti absensi dalam format JPG, PNG, atau GIF dengan ukuran maksimal 2MB per
+                    file.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Perhitungan Otomatis</td>
+                <td>
+                    Setiap kali Anda menambah, edit, atau hapus data absensi, sistem otomatis menghitung ulang bonus KPI
+                    staff tersebut. Perhitungan termasuk pengurangan dari keterlambatan, izin, sakit, dan tanpa kabar -
+                    KECUALI yang ditandai "Special".
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Penggabungan Staff dengan Email Sama</td>
+                <td>
+                    Staff yang memiliki email sama akan ditampilkan sebagai satu baris saja. Semua ID Admin dan Situs
+                    mereka digabung. Ini memudahkan pengelolaan staff yang bekerja di beberapa cabang.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Batasan Tanggal Input</td>
+                <td>
+                    Tanggal absensi tidak boleh melebihi hari ini. Jika Anda coba input tanggal di masa depan, muncul
+                    peringatan dan tanggal otomatis direset ke hari ini.
+                </td>
+                <td>-</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+        <hr>
+
+<section id="HRD-Management-ReportAbsensi">
+    <h2>HRD Management - View Report Absensi</h2>
+    <img src="images/report-absensi.png" alt="HRD Report Absensi">
+    <p>Halaman untuk melihat ringkasan absensi staff berdasarkan periode. Anda bisa membuat ringkasan otomatis dan
+        mendownload hasilnya dalam bentuk Excel.</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Aksi</th>
+                <th>Deskripsi</th>
+                <th style="width: 80px; text-align: center;">Contoh</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Lihat Tabel Ringkasan</td>
+                <td>
+                    Menampilkan ringkasan absensi staff dalam bentuk tabel. Kolom yang ditampilkan: Nomor Urut, Nama
+                    Staff, Periode, jumlah Sakit, Izin, Telat, Tanpa Kabar, Cuti, dan Total Absensi. Data otomatis
+                    dikelompokkan berdasarkan email staff.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Generate Report (Tombol Biru)</td>
+                <td>
+                    Klik tombol "Generate Report" untuk membuat ringkasan absensi. Pilih Tahun dan Periode (atau
+                    kosongkan untuk semua periode). Sistem akan menghitung otomatis dari data absensi yang ada. Jika
+                    tidak pilih periode, sistem akan membuat ringkasan untuk SEMUA periode dalam tahun tersebut
+                    sekaligus.
+                </td>
+                <td>
+                    <button class="img-trigger-btn" title="Lihat Contoh Gambar" data-src="images/report-absensi-modal.png">
+                        <i class="fa-solid fa-image"></i>
+                    </button>
+                </td>
+            </tr>
+            <tr>
+                <td>Pilih Tahun dan Periode</td>
+                <td>
+                    Saat membuka form Generate/Export, pilih tahun dulu. Dropdown periode akan aktif otomatis dan
+                    menampilkan periode yang tersedia. Saat pilih periode, tanggal "Bulan Dari" dan "Bulan Ke" otomatis
+                    terisi sebagai informasi. Jika tidak pilih periode, artinya memproses semua periode.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Hasil Generate Multi-Periode</td>
+                <td>
+                    Jika generate tanpa memilih periode, sistem akan memproses semua periode dalam tahun tersebut satu
+                    per satu. Setelah selesai, muncul popup hasil yang menampilkan status setiap periode: berhasil (✅)
+                    atau gagal (❌), lengkap dengan total jumlah periode yang diproses.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Export Report (Tombol Hijau)</td>
+                <td>
+                    Klik tombol "Export Report" untuk mendownload ringkasan dalam format Excel. Pilih Tahun, Periode
+                    (opsional), dan Situs (opsional). File Excel akan terdownload otomatis dengan nama sesuai filter
+                    yang dipilih, contoh: "report_absensi_2025_periode_1_all_situs.xlsx".
+                </td>
+                <td>
+                    <button class="img-trigger-btn" title="Lihat Contoh Gambar" data-src="images/export-absensi-modal.png">
+                        <i class="fa-solid fa-image"></i>
+                    </button>
+                </td>
+            </tr>
+            <tr>
+                <td>Konfirmasi Export</td>
+                <td>
+                    Setelah klik tombol "Export" di form, muncul konfirmasi yang menampilkan ringkasan: Tahun, Periode,
+                    Situs, dan Range Bulan yang akan diexport. Klik "Ya, export sekarang" untuk mendownload atau "Batal"
+                    untuk membatalkan.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Fitur Cari dan Filter Tabel</td>
+                <td>
+                    Gunakan kotak "Cari" di tabel untuk mencari nama staff atau periode tertentu. Klik header kolom
+                    untuk mengurutkan data (A-Z atau besar-kecil). Bisa juga mengatur berapa banyak data yang
+                    ditampilkan per halaman.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Perhitungan Otomatis</td>
+                <td>
+                    Saat generate report, sistem otomatis menghitung jumlah setiap jenis absensi (Sakit, Izin, Telat,
+                    Tanpa Kabar, Cuti) dari data absensi dalam periode yang dipilih. Total Absensi adalah jumlah
+                    keseluruhan dari semua jenis absensi. Absensi yang ditandai "Special" TIDAK dihitung.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Penggabungan Staff</td>
+                <td>
+                    Staff dengan email yang sama akan digabung menjadi satu baris dalam report. Semua data absensi
+                    mereka di berbagai situs dijumlahkan menjadi satu ringkasan. Ini memudahkan melihat total absensi
+                    staff yang bekerja di beberapa cabang.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Update Report (Generate Ulang)</td>
+                <td>
+                    Jika data absensi berubah dan Anda ingin update report, cukup jalankan Generate Report lagi untuk
+                    periode yang sama. Sistem akan menghapus report lama dan membuat yang baru dengan data terkini.
+                </td>
+                <td>-</td>
+            </tr>
+        </tbody>
+    </table>
+    <h3>Catatan Penting</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Aspek</th>
+                <th>Keterangan</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Generate vs Export</td>
+                <td>
+                    <strong>Generate Report</strong> = Membuat/update ringkasan absensi di sistem (harus dilakukan
+                    dulu).<br>
+                    <strong>Export Report</strong> = Mendownload ringkasan yang sudah ada ke Excel (hanya bisa export
+                    jika sudah di-generate).
+                </td>
+            </tr>
+            <tr>
+                <td>Format File Excel</td>
+                <td>
+                    Nama file Excel otomatis dibuat berdasarkan filter:
+                    <code>report_absensi_[TAHUN]_[PERIODE]_[SITUS].xlsx</code>.<br>
+                    Contoh: <code>report_absensi_2025_periode_1_all_situs.xlsx</code> atau
+                    <code>report_absensi_2025_all_periode_situs_2.xlsx</code>
+                </td>
+            </tr>
+            <tr>
+                <td>Range Periode</td>
+                <td>
+                    Setiap periode memiliki range bulan tertentu (misal: Periode 1 = Januari-Juni, Periode 2 =
+                    Juli-Desember). Range ini ditampilkan saat Anda memilih periode di form Generate/Export.
+                </td>
+            </tr>
+            <tr>
+                <td>Data yang Tidak Dihitung</td>
+                <td>
+                    Absensi dengan status "Special" (ditandai checkbox special saat input) TIDAK akan dihitung dalam
+                    report. Absensi yang sudah dihapus (soft delete) juga tidak dihitung.
+                </td>
+            </tr>
+            <tr>
+                <td>Refresh Otomatis</td>
+                <td>
+                    Setelah generate report berhasil, tabel akan otomatis refresh untuk menampilkan data terbaru tanpa
+                    perlu reload halaman manual.
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+
+<section id="KPI-Management-Setting">
+    <h2>KPI MANAGEMENT (Setting KPI)</h2>
+    <img src="images/kpi-management.png" alt="KPI Management Setting">
+    <p>Halaman untuk mengelola persentase KPI setiap jabatan dan aturan perhitungan potongan bonus. Sistem menghitung
+        bonus otomatis berdasarkan data absensi, forum, mistake, transaksi, dan livechat.</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Aksi</th>
+                <th>Deskripsi</th>
+                <th style="width: 80px; text-align: center;">Contoh</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Lihat Tabel KPI per Jabatan</td>
+                <td>
+                    Menampilkan tabel dengan kolom: Jabatan, dan persentase untuk setiap jenis KPI (Absensi, Forum,
+                    Mistake, Transaction, Livechat). Kolom "Total" menampilkan jumlah semua persentase. Klik baris
+                    jabatan untuk edit persentase.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>New KPI (Tombol Biru)</td>
+                <td>
+                    Klik tombol "New KPI" untuk membuka daftar semua KPI di sistem. Di dalam popup, ada form untuk
+                    tambah KPI baru (tapi field dinonaktifkan - hubungi IT jika perlu menambah). Di bawahnya ada tabel
+                    daftar KPI dengan tombol untuk pengaturan masing-masing KPI.
+                </td>
+                <td>
+                    <button class="img-trigger-btn" title="Lihat Contoh Gambar" data-src="images/modal-new-kpi.png">
+                        <i class="fa-solid fa-image"></i>
+                    </button>
+                </td>
+            </tr>
+            <tr>
+                <td>Edit Persentase KPI per Jabatan</td>
+                <td>
+                    Klik baris jabatan di tabel utama untuk membuka form edit. Form menampilkan semua jenis KPI dengan
+                    input persentase (0-100%). Isi persentase yang diinginkan, kosongkan untuk menghapus. Klik "Simpan
+                    Semua" untuk menyimpan perubahan untuk jabatan tersebut.
+                </td>
+                <td>
+                    <button class="img-trigger-btn" title="Lihat Contoh Gambar" data-src="images/modal-edit-persentase.png">
+                        <i class="fa-solid fa-image"></i>
+                    </button>
+                </td>
+            </tr>
+            <tr>
+                <td>Generate Bonus KPI (Tombol Abu-abu)</td>
+                <td>
+                    Klik tombol "Generate Bonus KPI" untuk menghitung ulang bonus semua staff berdasarkan periode aktif
+                    dan aturan KPI yang sudah diatur. Sistem akan menghitung otomatis dari data absensi, forum, mistake,
+                    transaksi, dan livechat, lalu menyimpan hasilnya.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Details KPI Staff (Tombol Info)</td>
+                <td>
+                    Klik tombol "Details KPI Staff" untuk melihat hasil perhitungan bonus semua staff. Tabel
+                    menampilkan: Nama Staff, Jabatan, Periode, Persentase Total, dan detail persentase untuk setiap
+                    jenis KPI. Bisa filter berdasarkan tahun dan periode.
+                </td>
+                <td>
+                    <button class="img-trigger-btn" title="Lihat Contoh Gambar" data-src="images/details-kpi-staff.png">
+                        <i class="fa-solid fa-image"></i>
+                    </button>
+                </td>
+            </tr>
+            <tr>
+                <td>Pengaturan KPI ABSENSI</td>
+                <td>
+                    Klik tombol gear (⚙) di baris KPI "ABSENSI" untuk atur aturan potongan. Ada 2 jenis aturan:
+                    <strong>1) TELAT & TANPA KABAR:</strong> Mulai potong dari kejadian ke-berapa, setiap berapa kali,
+                    potong berapa persen. <strong>2) IZIN/SAKIT:</strong> Potongan khusus untuk kejadian ke-3 sampai
+                    ke-9 (setelah itu sistem otomatis lanjut dengan pola 3.3, 3.3, 3.4%).
+                </td>
+                <td>
+                    <button class="img-trigger-btn" title="Lihat Contoh Gambar"
+                        data-src="images/pengaturan-absensi.png">
+                        <i class="fa-solid fa-image"></i>
+                    </button>
+                </td>
+            </tr>
+            <tr>
+                <td>Pengaturan KPI FORUM</td>
+                <td>
+                    Klik tombol gear (⚙) di baris KPI "FORUM" untuk atur potongan berdasarkan kasus bersalah
+                    (Low/Medium/High). Ada 2 tab: <strong>Global</strong> (untuk staff biasa) dan <strong>Khusus
+                        OP</strong>. Setiap level punya 2 input: Multiplier (pengali) dan Potongan (%). Rumus: (Jumlah
+                    Kasus × Multiplier) × Potongan.
+                </td>
+                <td>
+                    <button class="img-trigger-btn" title="Lihat Contoh Gambar" data-src="images/pengaturan-forum-op-global.png">
+                        <i class="fa-solid fa-image"></i>
+                    </button>
+                </td>
+            </tr>
+            <tr>
+                <td>Pengaturan KPI MISTAKE</td>
+                <td>
+                    Klik tombol gear (⚙) di baris KPI "MISTAKE" untuk atur potongan berdasarkan jumlah mistake. Ada 4
+                    tab: <strong>OP, CS, Kasir, Kapten Kasir.</strong> Setiap tab punya 3 input: Potongan untuk 1x
+                    mistake, 2x mistake, dan 3x atau lebih mistake. Total potongan langsung sesuai jumlah yang diinput
+                    (bukan per kejadian).
+                </td>
+                <td>
+                    <button class="img-trigger-btn" title="Lihat Contoh Gambar"
+                        data-src="images/pengaturan-mistake.png">
+                        <i class="fa-solid fa-image"></i>
+                    </button>
+                </td>
+            </tr>
+            <tr>
+                <td>Pengaturan KPI LIVECHAT</td>
+                <td>
+                    Klik tombol gear (⚙) di baris KPI "LIVECHAT" untuk atur potongan berdasarkan kategori livechat. Ada
+                    2 kategori: <strong>1) Durasi</strong> (use_topik = 1) dan <strong>2) Tutur Bahasa</strong>
+                    (use_topik = 2). Setiap kategori punya 2 input: Setiap berapa kali (contoh: 10 = potong di kejadian
+                    ke-10, 20, 30) dan Potongan per kelipatan (%). Total maksimal potongan LIVECHAT = 20% per periode.
+                </td>
+                <td>
+                    <button class="img-trigger-btn" title="Lihat Contoh Gambar"
+                        data-src="images/pengaturan-livechat.png">
+                        <i class="fa-solid fa-image"></i>
+                    </button>
+                </td>
+            </tr>
+            <tr>
+                <td>Pengaturan KPI TRANSACTION</td>
+                <td>
+                    Klik tombol gear (⚙) di baris KPI "TRANSACTION" untuk atur aturan transaksi. Ada 2 tab:
+                    <strong>Kapten Kasir</strong> dan <strong>Kasir</strong>. Kapten Kasir hanya punya "Duration KPI"
+                    (max % untuk Deposit/Withdraw, dipotong 1% per 10 data). Kasir punya "Penalty Quota" (potongan jika
+                    tidak capai target Deposit/Withdraw) dan "Duration KPI".
+                </td>
+                <td>
+                    <button class="img-trigger-btn" title="Lihat Contoh Gambar"
+                        data-src="images/pengaturan-transaction.png">
+                        <i class="fa-solid fa-image"></i>
+                    </button>
+                </td>
+            </tr>
+            <tr>
+                <td>Perhitungan Otomatis Bonus</td>
+                <td>
+                    Saat "Generate Bonus KPI" dijalankan, sistem otomatis mengambil data dari periode aktif, menghitung
+                    potongan untuk setiap jenis KPI, lalu mengurangi dari persentase dasar jabatan. Hasil akhir = Total
+                    semua KPI setelah potongan. Hasil disimpan dan bisa dilihat di "Details KPI Staff".
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Kolom Total di Tabel</td>
+                <td>
+                    Kolom "Total" di tabel KPI per Jabatan menampilkan jumlah semua persentase KPI untuk jabatan
+                    tersebut. Jika total lebih dari 100%, angka akan berwarna merah sebagai peringatan visual.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Filter Periode di Details Staff</td>
+                <td>
+                    Di halaman "Details KPI Staff", Anda bisa memilih tahun dan periode dari dropdown untuk melihat
+                    hasil perhitungan bonus periode tertentu. Default = periode aktif saat ini.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Tombol Config (Gear ⚙)</td>
+                <td>
+                    Setiap KPI di tabel Master KPI punya tombol gear (⚙) untuk membuka pengaturan khusus KPI tersebut.
+                    Hanya beberapa KPI yang punya pengaturan (Absensi, Forum, Mistake, Livechat, Transaction). KPI lain
+                    akan muncul pesan "Belum ada pengaturan khusus".
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Data Absensi "Special" Tidak Dihitung</td>
+                <td>
+                    Absensi yang ditandai "Special" (checkbox saat input absensi) TIDAK akan dihitung dalam potongan KPI
+                    Absensi. Ini untuk kasus khusus seperti force majeure atau izin dengan persetujuan khusus.
+                </td>
+                <td>-</td>
+            </tr>
+        </tbody>
+    </table>
+    <h3>Catatan Penting</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Aspek</th>
+                <th>Keterangan</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Periode Aktif</td>
+                <td>
+                    Sistem menggunakan "periode aktif" untuk menentukan data mana yang dihitung. Periode aktif = periode
+                    yang tanggal mulai dan selesainya mencakup hari ini. Jika tidak ada, sistem pakai periode terbaru.
+                </td>
+            </tr>
+            <tr>
+                <td>Persentase Dasar vs Final</td>
+                <td>
+                    <strong>Persentase Dasar</strong> = Nilai yang diset di tabel KPI per Jabatan (misal: Absensi OP =
+                    40%).<br>
+                    <strong>Persentase Final</strong> = Persentase Dasar dikurangi potongan dari kejadian (misal: 40% -
+                    10% potongan telat = 30% final).
+                </td>
+            </tr>
+            <tr>
+                <td>Rumus Potongan Step-based</td>
+                <td>
+                    Untuk KPI dengan aturan "step" (Absensi TELAT/TANPA KABAR, Livechat): Potongan mulai dari kejadian
+                    ke-X, lalu dipotong setiap kelipatan Y kejadian. Contoh: Mulai dari ke-0, step 1, potong 10% =
+                    kejadian ke-1 potong 10%, ke-2 potong 10%, dst.
+                </td>
+            </tr>
+            <tr>
+                <td>Rumus Potongan Izin/Sakit</td>
+                <td>
+                    Khusus Izin + Sakit: Potongan spesifik untuk kejadian ke-3, 4, 5, 6, 7, 8, 9. Setelah kejadian ke-9,
+                    sistem otomatis lanjut dengan pola berulang: 3.3%, 3.3%, 3.4%, 3.3%, 3.3%, 3.4%, dst.
+                </td>
+            </tr>
+            <tr>
+                <td>KPI Forum untuk OP</td>
+                <td>
+                    Staff dengan jabatan OP akan dihitung menggunakan pengaturan "Khusus OP" yang biasanya lebih rendah
+                    potongannya. OP juga bertanggung jawab atas kasus bersalah dari staff di situs yang mereka kelola
+                    (CS, Kasir, Kapten Kasir).
+                </td>
+            </tr>
+            <tr>
+                <td>KPI Transaction Khusus Kasir</td>
+                <td>
+                    KPI Transaction hanya berlaku untuk <strong>Kapten Kasir (jabatan 6)</strong> dan <strong>Kasir
+                        (jabatan 7)</strong>. Jabatan lain tidak akan kena potongan Transaction meskipun ada data
+                    transaksi.
+                </td>
+            </tr>
+            <tr>
+                <td>Livechat Cap 20%</td>
+                <td>
+                    Total potongan maksimal untuk KPI Livechat adalah 20% per periode. Meskipun perhitungan mentah bisa
+                    lebih besar, sistem akan membatasi (cap) di 20%.
+                </td>
+            </tr>
+            <tr>
+                <td>Generate Ulang = Update Data</td>
+                <td>
+                    Jika Anda ubah aturan KPI atau ada perubahan data (absensi, forum, dll), jalankan "Generate Bonus
+                    KPI" lagi untuk update hasil perhitungan. Data lama akan diganti dengan perhitungan terbaru.
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section id="KPI-Management-Reporting">
+    <h2>KPI MANAGEMENT (Reporting KPI)</h2>
+    <img src="images/reporting-kpi.png" alt="KPI Management Reporting">
+    <p>Halaman untuk melihat laporan hasil perhitungan KPI semua staff dalam bentuk tabel. Anda bisa membuat snapshot
+        laporan per periode dan mendownloadnya dalam format Excel.</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Aksi</th>
+                <th>Deskripsi</th>
+                <th style="width: 80px; text-align: center;">Contoh</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Lihat Tabel KPI</td>
+                <td>
+                    Menampilkan tabel dengan kolom: Nama Staff, Jabatan, Nama Situs, Tanggal Join, Periode, dan
+                    persentase untuk setiap jenis KPI (Absensi, Forum, Transaction, Mistake, Livechat), serta Total
+                    Percentage. Data bisa dicari dan difilter berdasarkan berbagai kriteria.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Multi Search (Koma Separator)</td>
+                <td>
+                    Gunakan kotak pencarian untuk cari berdasarkan beberapa kata kunci sekaligus. Pisahkan kata kunci
+                    dengan koma tanpa spasi. Contoh: <code>John,Kasir,Jakarta</code> akan mencari semua data yang
+                    mengandung "John" ATAU "Kasir" ATAU "Jakarta" di kolom ID Staff, Nama Staff, Jabatan, atau Nama
+                    Situs. Klik tombol ✕ untuk hapus pencarian.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Filter Situs</td>
+                <td>
+                    Pilih situs dari dropdown untuk melihat hanya staff dari situs tertentu. Pilih "(kosong)" untuk
+                    melihat semua situs. Filter ini bekerja bersamaan dengan pencarian multi-keyword.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Filter Periode</td>
+                <td>
+                    Pilih periode dari dropdown untuk melihat laporan periode tertentu (contoh: Januari s/d Juni 2025).
+                    Default menampilkan semua periode yang ada. Filter otomatis terapkan saat pilihan diubah.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Generate Report (Tombol Biru)</td>
+                <td>
+                    Klik tombol "Generate Report" untuk membuat snapshot laporan KPI berdasarkan data dari halaman KPI
+                    Management. Pilih Tahun dan Periode di form yang muncul, lalu klik "Generate". Sistem akan menyalin
+                    data hasil perhitungan KPI ke tabel laporan. Jika sudah pernah generate periode yang sama, data lama
+                    akan dihapus dan diganti dengan data baru.
+                </td>
+                <td>
+                    <button class="img-trigger-btn" title="Lihat Contoh Gambar"
+                        data-src="images/modal-kpi-generate-report.png">
+                        <i class="fa-solid fa-image"></i>
+                    </button>
+                </td>
+            </tr>
+            <tr>
+                <td>Pilih Tahun dan Periode (Generate)</td>
+                <td>
+                    Saat membuka form Generate Report, pilih tahun dulu dari dropdown. Dropdown periode akan aktif dan
+                    menampilkan periode yang tersedia untuk tahun tersebut. Setelah pilih periode, field "Bulan Dari"
+                    dan "Bulan Ke" otomatis terisi sebagai informasi range periode.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Export Report (Tombol Abu-abu)</td>
+                <td>
+                    Klik tombol "Export Report" untuk mendownload laporan dalam format Excel. Pilih Tahun dan Periode
+                    yang ingin diexport, lalu klik "Export". File Excel akan terdownload otomatis dengan nama format:
+                    <code>KPI-Periode-[TAHUNPERIODE]-([TANGGAL]).xlsx</code>. Contoh:
+                    <code>KPI-Periode-20251-(2025-12-31).xlsx</code>.
+                </td>
+                <td>
+                    <button class="img-trigger-btn" title="Lihat Contoh Gambar" data-src="images/modal-kpi-export-report.png">
+                        <i class="fa-solid fa-image"></i>
+                    </button>
+                </td>
+            </tr>
+            <tr>
+                <td>Clear Search (Tombol ✕)</td>
+                <td>
+                    Saat ada teks di kotak pencarian, tombol ✕ akan muncul di sebelah kanan kotak. Klik tombol ini untuk
+                    menghapus pencarian dan refresh tabel menampilkan semua data.
+                </td>
+                <td>-</td>
+            </tr>
+        </tbody>
+    </table>
+    <h3>Catatan Penting</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Aspek</th>
+                <th>Keterangan</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Generate vs KPI Management</td>
+                <td>
+                    <strong>KPI Management</strong> = Halaman untuk setting persentase dan menghitung bonus
+                    real-time.<br>
+                    <strong>KPI Reporting</strong> = Halaman untuk melihat snapshot hasil perhitungan yang sudah
+                    di-generate (arsip laporan).<br>
+                    Data di KPI Reporting TIDAK otomatis update. Harus generate ulang jika ada perubahan di KPI
+                    Management.
+                </td>
+            </tr>
+            <tr>
+                <td>Multi Search Logic</td>
+                <td>
+                    Pencarian menggunakan logic <strong>OR</strong> (atau), bukan AND. Artinya jika Anda ketik
+                    <code>A,B,C</code>, sistem akan tampilkan semua data yang mengandung A atau B atau C. Sistem mencari
+                    di 4 kolom: ID Staff, Nama Staff, Jabatan, dan Nama Situs.
+                </td>
+            </tr>
+            <tr>
+                <td>Format Nama File Excel</td>
+                <td>
+                    Nama file Excel otomatis dibuat dengan format:
+                    <code>KPI-Periode-[TAHUN][PERIODE]-([TANGGAL_HARI_INI]).xlsx</code>.<br>
+                    Contoh untuk periode 1 tahun 2025 yang diexport tanggal 31 Desember 2025:
+                    <code>KPI-Periode-20251-(2025-12-31).xlsx</code>
+                </td>
+            </tr>
+            <tr>
+                <td>Data yang Di-generate</td>
+                <td>
+                    Saat generate report, sistem mengambil data dari hasil perhitungan di halaman KPI Management
+                    (Details KPI Staff). Kolom yang disalin: Nama Staff, Jabatan, Nama Situs, Tanggal Join, Periode,
+                    semua jenis KPI, dan Total Percentage.
+                </td>
+            </tr>
+            <tr>
+                <td>Generate Ulang = Replace Data</td>
+                <td>
+                    Jika Anda generate report untuk periode yang sudah pernah di-generate sebelumnya, data lama akan
+                    <strong>dihapus</strong> dan diganti dengan data baru. Ini memastikan laporan selalu berisi data
+                    terbaru.
+                </td>
+            </tr>
+            <tr>
+                <td>Filter Otomatis Terapkan</td>
+                <td>
+                    Saat Anda ubah pilihan di dropdown "Situs" atau "Periode", form otomatis submit dan tabel langsung
+                    refresh dengan filter yang baru. Tidak perlu klik tombol "Cari" lagi.
+                </td>
+            </tr>
+            <tr>
+                <td>Tanggal Join Format</td>
+                <td>
+                    Tanggal Join staff ditampilkan dalam format YYYY-MM-DD (contoh: 2025-01-15). Jika data tanggal join
+                    kosong, kolom akan menampilkan tanda "-".
+                </td>
+            </tr>
+            <tr>
+                <td>Persentase dengan 2 Desimal</td>
+                <td>
+                    Semua persentase KPI ditampilkan dengan 2 angka di belakang koma. Contoh: 95.50 %, 87.33 %, 100.00
+                    %. Format ini untuk presisi dan konsistensi tampilan.
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section id="KPI-Management-Transaction">
+    <h2>KPI Management (Transaction KPI)</h2>
+    <img src="images/transaction-kpi.png" alt="KPI Management Transaction">
+    <p>Halaman untuk mengelola data transaksi yang digunakan dalam perhitungan KPI Transaction. Fitur ini mencakup
+        upload data, pengaturan quota per situs, tracking durasi proses, dan aturan pengecualian.</p>
+    <h3>Tab 1: Upload Data Transaksi</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Aksi</th>
+                <th>Deskripsi</th>
+                <th style="width: 80px; text-align: center;">Contoh</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Upload CSV (Admin History Coin) - QUOTA</td>
+                <td>
+                    Upload file CSV dari data admin untuk menghitung QUOTA transaksi. File akan diproses otomatis dan
+                    data dikelompokkan berdasarkan tanggal, nama admin (BY), dan jenis transaksi (deposit/withdraw).
+                    Sistem hanya memproses data admin yang mengandung "aaks" atau "wks" dan mengabaikan transaksi
+                    PGA/Reject. Setelah upload, sistem otomatis recalculate KPI untuk periode terkait.
+                </td>
+                <td>
+                    <button class="img-trigger-btn" title="Lihat Contoh Gambar" data-src="images/tr-historycoin.png">
+                        <i class="fa-solid fa-image"></i>
+                    </button>
+                </td>
+            </tr>
+            <tr>
+                <td>Upload XLSX (BK) - DURASI</td>
+                <td>
+                    Upload file Excel dari BK untuk tracking durasi proses transaksi. File berisi data tanggal isi form,
+                    tanggal transaksi, dan tanggal approve untuk setiap deposit/withdraw. Sistem akan memproses dan
+                    menyimpan data untuk perhitungan penalty durasi. Setelah upload, sistem otomatis recalculate KPI
+                    untuk periode terkait.
+                </td>
+                <td>
+                    <button class="img-trigger-btn" title="Lihat Contoh Gambar" data-src="images/tr-durasibk.png">
+                        <i class="fa-solid fa-image"></i>
+                    </button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <br>
+    <h3>Tab 2: Detail Transaction</h3>
+    <img src="images/detail-transaction.png" alt="Detail Transaction">
+    <table>
+        <thead>
+            <tr>
+                <th>Aksi</th>
+                <th>Deskripsi</th>
+                <th style="width: 80px; text-align: center;">Contoh</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Lihat Tabel Transaksi</td>
+                <td>
+                    Menampilkan ringkasan transaksi per staff dengan kolom: Nama Staff, Jabatan, Nama Situs, Tanggal
+                    Join, Periode, Deposit, dan Withdraw. Data menunjukkan jumlah transaksi yang berhasil diproses per
+                    staff dalam periode tertentu. Tabel bisa diurutkan dan dicari.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Filter Periode</td>
+                <td>
+                    Pilih periode dari dropdown untuk melihat data transaksi periode tertentu. Sistem menampilkan
+                    periode yang tersedia berdasarkan data upload CSV. Saat periode diubah, tabel otomatis refresh
+                    dengan data periode tersebut.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Recalculate (Tombol Kuning)</td>
+                <td>
+                    Klik tombol "Recalculate" untuk menghitung ulang KPI Transaction untuk periode yang sedang dipilih.
+                    Sistem akan memproses ulang semua data quota dan durasi, lalu update hasil perhitungan di tabel.
+                    Gunakan ini setelah ada perubahan data atau pengaturan.
+                </td>
+                <td>-</td>
+            </tr>
+        </tbody>
+    </table>
+    <br>
+    <h3>Tab 3: Detail Duration</h3>
+    <img src="images/detail-duration.png" alt="Detail Duration">
+    <table>
+        <thead>
+            <tr>
+                <th>Aksi</th>
+                <th>Deskripsi</th>
+                <th style="width: 80px; text-align: center;">Contoh</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Lihat Daftar Staff</td>
+                <td>
+                    Menampilkan daftar staff kasir (yang memiliki ID admin mengandung "aaks" atau "wks") yang aktif.
+                    Untuk setiap staff ditampilkan: Nama Staff, ID Admin (semua ID yang dimiliki), dan tombol "View
+                    Details" untuk melihat detail durasi transaksi.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>View Details (Durasi per Staff)</td>
+                <td>
+                    Klik tombol "View Details" pada staff untuk melihat detail durasi transaksi. Modal akan menampilkan
+                    2 tabel: <strong>Deposit (DP)</strong> dan <strong>Withdraw (WD)</strong>. Setiap tabel berisi:
+                    Tanggal Isi Form, Tanggal Transaksi, Tanggal Approve, Nama Staff, dan Nama Situs. Anda bisa filter
+                    berdasarkan periode.
+                </td>
+                <td>
+                    <button class="img-trigger-btn" title="Lihat Contoh Gambar"
+                        data-src="images/view-detail-duration.png">
+                        <i class="fa-solid fa-image"></i>
+                    </button>
+                </td>
+            </tr>
+            <tr>
+                <td>Filter Periode (Modal)</td>
+                <td>
+                    Di dalam modal detail durasi, gunakan dropdown "Filter Periode" untuk melihat data transaksi staff
+                    di periode yang berbeda. Saat periode diubah, tabel DP dan WD otomatis refresh dengan data periode
+                    baru.
+                </td>
+                <td>-</td>
+            </tr>
+        </tbody>
+    </table>
+    <br>
+    <h3>Tab 4: Quota Setting</h3>
+        <img src="images/quota-setting.png" alt="Quota Setting">
+
+    <table>
+        <thead>
+            <tr>
+                <th>Aksi</th>
+                <th>Deskripsi</th>
+                <th style="width: 80px; text-align: center;">Contoh</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Lihat Tabel Quota per Situs</td>
+                <td>
+                    Menampilkan tabel pengaturan quota untuk setiap situs. Setiap baris berisi: Nama Situs, dan 2 kolom
+                    input untuk Deposit dan Withdraw. Isi angka quota (jumlah transaksi target) untuk setiap situs.
+                    Angka ini digunakan sebagai pembanding dalam perhitungan penalty KPI Transaction.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Filter Periode</td>
+                <td>
+                    Pilih periode dari dropdown untuk melihat/edit quota periode tertentu. Sistem otomatis generate row
+                    untuk semua situs dengan nilai default 0 jika periode baru. Tabel langsung refresh saat periode
+                    diubah.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Save Quota (Tombol Biru)</td>
+                <td>
+                    Setelah mengubah nilai quota di tabel, klik tombol "Save Quota" untuk menyimpan perubahan. Sistem
+                    akan menyimpan quota untuk semua situs dan otomatis recalculate KPI Transaction untuk periode
+                    tersebut. Tombol akan menampilkan "Saving & Recalculating..." selama proses berlangsung.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Lock Periode (Tombol Kuning)</td>
+                <td>
+                    Klik tombol "Lock Periode" untuk mengunci pengaturan quota periode tersebut. Saat periode di-lock,
+                    semua input quota menjadi read-only (tidak bisa diubah). Gunakan ini untuk mengamankan data periode
+                    yang sudah final. Tombol berubah menjadi "Unlock Periode" saat periode sudah terkunci.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Unlock Periode</td>
+                <td>
+                    Klik tombol "Unlock Periode" untuk membuka kembali pengaturan quota yang sudah di-lock.
+                    <strong>PERHATIAN:</strong> Periode yang sudah lewat (periode lama) TIDAK BISA di-unlock lagi untuk
+                    menjaga integritas data historis.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Status Lock (Badge)</td>
+                <td>
+                    Badge berwarna menunjukkan status lock periode saat ini. <strong>Hijau "Status: Locked"</strong> =
+                    periode sudah dikunci, data tidak bisa diubah. <strong>Abu-abu "Status: Unlocked"</strong> = periode
+                    masih terbuka untuk perubahan.
+                </td>
+                <td>-</td>
+            </tr>
+        </tbody>
+    </table>
+    <br>
+    <h3>Tab 5: Ignore Rules</h3>
+    <img src="images/ignore-rules.png" alt="Ignore Rules">
+    <table>
+        <thead>
+            <tr>
+                <th>Aksi</th>
+                <th>Deskripsi</th>
+                <th style="width: 80px; text-align: center;">Contoh</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Tambah Ignore Rule</td>
+                <td>
+                    Buat aturan pengecualian untuk mengabaikan transaksi dalam range waktu tertentu dari perhitungan
+                    durasi. Isi: <strong>Start DateTime</strong> dan <strong>End DateTime</strong> (wajib),
+                    <strong>Type</strong> (ALL/DP/WD - opsional), dan <strong>Alasan</strong> (opsional). Transaksi
+                    dengan Tanggal Approve dalam range ini tidak akan dihitung sebagai penalty. Contoh: gangguan sistem,
+                    maintenance, hari libor.
+                </td>
+                <td>
+                    <button class="img-trigger-btn" title="Lihat Contoh Gambar"
+                        data-src="images/kpi-ignore-rule-form.png">
+                        <i class="fa-solid fa-image"></i>
+                    </button>
+                </td>
+            </tr>
+            <tr>
+                <td>Lihat Daftar Ignore Rules</td>
+                <td>
+                    Tabel menampilkan semua aturan pengecualian yang sudah dibuat. Kolom: Start (waktu mulai), End
+                    (waktu selesai), Type (ALL/DP/WD), Periode (otomatis terdeteksi), Alasan, dan tombol Hapus. Klik
+                    tombol "Refresh" untuk memuat ulang daftar.
+                </td>
+                <td>
+                    <button class="img-trigger-btn" title="Lihat Contoh Gambar"
+                        data-src="images/kpi-ignore-rules-list.png">
+                        <i class="fa-solid fa-image"></i>
+                    </button>
+                </td>
+            </tr>
+            <tr>
+                <td>Hapus Ignore Rule</td>
+                <td>
+                    Klik tombol merah (icon trash) di kolom Aksi untuk menghapus aturan pengecualian. Konfirmasi akan
+                    muncul sebelum penghapusan. Setelah dihapus, transaksi dalam range waktu tersebut akan kembali
+                    dihitung dalam penalty durasi.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Refresh (Tombol Biru)</td>
+                <td>
+                    Klik tombol "Refresh" untuk memuat ulang daftar ignore rules dari sistem. Gunakan ini untuk
+                    memastikan data tabel selalu update, terutama setelah menambah atau menghapus rule.
+                </td>
+                <td>-</td>
+            </tr>
+        </tbody>
+    </table>
+    <h3>Catatan Penting</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Aspek</th>
+                <th>Keterangan</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Upload CSV - Filter Otomatis</td>
+                <td>
+                    Saat upload CSV, sistem otomatis filter data:
+                    <ul>
+                        <li>Hanya ambil data admin yang mengandung "aaks" atau "wks"</li>
+                        <li>Abaikan transaksi yang mengandung "PGA" atau "Reject"</li>
+                        <li>Abaikan baris "TOTALALL"</li>
+                        <li>Data dikelompokkan per tanggal, admin (BY), dan jenis transaksi</li>
+                    </ul>
+                </td>
+            </tr>
+            <tr>
+                <td>Upload XLSX - Format File</td>
+                <td>
+                    File XLSX harus berisi kolom: Tanggal Isi Form, Tanggal Transaksi, Tanggal Approve, Nama Staff, dan
+                    data situs. Sistem akan skip baris header template dan hanya proses data transaksi aktual. File
+                    harus dalam format .xlsx atau .xls dengan ukuran maksimal 50MB.
+                </td>
+            </tr>
+            <tr>
+                <td>Auto Recalculate on Upload</td>
+                <td>
+                    Setiap kali upload CSV atau XLSX berhasil, sistem <strong>otomatis recalculate</strong> KPI
+                    Transaction untuk periode yang terpengaruh. Anda akan melihat pesan sukses dengan informasi periode
+                    yang di-recalculate. Contoh: "Recalculated periode: 20251, 20252."
+                </td>
+            </tr>
+            <tr>
+                <td>Periode Auto-Detect</td>
+                <td>
+                    Sistem otomatis mendeteksi periode berdasarkan tanggal transaksi:
+                    <ul>
+                        <li>Bulan 1-6 = Periode 1 (contoh: <code>20251</code> untuk Jan-Jun 2025)</li>
+                        <li>Bulan 7-12 = Periode 2 (contoh: <code>20252</code> untuk Jul-Des 2025)</li>
+                    </ul>
+                </td>
+            </tr>
+            <tr>
+                <td>Quota Default Value</td>
+                <td>
+                    Saat pertama kali buka periode baru di Quota Setting, semua situs otomatis dibuatkan baris dengan
+                    nilai Deposit = 0 dan Withdraw = 0. Anda harus isi nilai quota sesuai target masing-masing situs.
+                    Situs dengan ID 1 tidak ditampilkan (dikecualikan dari quota).
+                </td>
+            </tr>
+            <tr>
+                <td>Lock Periode - Rule Penting</td>
+                <td>
+                    <strong>Periode yang sudah lewat DAN sudah di-lock TIDAK BISA di-unlock lagi.</strong> Ini untuk
+                    menjaga data historis tetap aman. Pastikan data sudah benar sebelum lock periode lama. Periode aktif
+                    (current) bisa di-lock dan unlock kapan saja.
+                </td>
+            </tr>
+            <tr>
+                <td>Save Quota = Recalculate</td>
+                <td>
+                    Tombol "Save Quota" tidak hanya menyimpan angka quota, tapi juga <strong>otomatis
+                        recalculate</strong> semua KPI Transaction untuk periode tersebut. Proses ini bisa memakan waktu
+                    beberapa detik tergantung jumlah data. Tunggu hingga muncul notifikasi sukses.
+                </td>
+            </tr>
+            <tr>
+                <td>Input Quota - Hanya Angka</td>
+                <td>
+                    Field input quota hanya menerima angka 0-9, maksimal 10 digit. Karakter selain angka (koma, titik,
+                    spasi) otomatis dihapus saat input. Angka negatif tidak diperbolehkan (auto convert ke 0).
+                </td>
+            </tr>
+            <tr>
+                <td>Multi-ID Admin (Staff)</td>
+                <td>
+                    Satu staff bisa punya beberapa ID admin (misalnya: "admin1aaks, admin2wks"). Semua ID ditampilkan di
+                    kolom "ID Admin" dengan separator koma. Sistem otomatis group transaksi berdasarkan nama staff +
+                    email.
+                </td>
+            </tr>
+            <tr>
+                <td>Ignore Rules - Type ALL/DP/WD</td>
+                <td>
+                    <strong>Type ALL</strong> = Abaikan semua transaksi (DP dan WD) dalam range waktu.<br>
+                    <strong>Type DP</strong> = Hanya abaikan Deposit.<br>
+                    <strong>Type WD</strong> = Hanya abaikan Withdraw.<br>
+                    Kosongkan Type untuk default ALL.
+                </td>
+            </tr>
+            <tr>
+                <td>Ignore Rules - Tanggal Approve</td>
+                <td>
+                    Sistem mengecek <strong>Tanggal Approve</strong> untuk menentukan apakah transaksi masuk dalam
+                    ignore rule. Jika Tanggal Approve berada antara Start DateTime dan End DateTime rule, transaksi
+                    tidak dihitung dalam penalty durasi.
+                </td>
+            </tr>
+            <tr>
+                <td>Duration Details - Format Tanggal</td>
+                <td>
+                    Semua tanggal di tabel DP dan WD ditampilkan dalam format: <code>dd/mm/yyyy HH:mm:ss</code>. Contoh:
+                    31/12/2025 14:30:00. Ini untuk memudahkan tracking waktu proses secara detail.
+                </td>
+            </tr>
+            <tr>
+                <td>Tabel Length Menu</td>
+                <td>
+                    Semua tabel memiliki opsi tampilan: 25, 50, 100, atau All (semua data). Default 25 baris per
+                    halaman. Gunakan "All" hanya untuk periode dengan data sedikit agar tidak membebani browser.
+                </td>
+            </tr>
+            <tr>
+                <td>Filter vs Recalculate</td>
+                <td>
+                    <strong>Filter Periode</strong> = Hanya ganti tampilan tabel ke periode lain (tidak ada
+                    perhitungan).<br>
+                    <strong>Recalculate</strong> = Hitung ulang KPI Transaction untuk periode (proses berat, update
+                    hasil perhitungan).<br>
+                    Gunakan Recalculate hanya saat ada perubahan data/quota.
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section id="Reporting-DataPeriodeLama">
+    <h2>Reporting (Data Periode Lama)</h2>
+    <img src="images/reporting-data-periode-lama.png" alt="Reporting Data Periode Lama">
+    <p>Halaman untuk melihat riwayat case forum yang sudah ditutup (closed) dari periode-periode sebelumnya (bukan
+        periode aktif tahun ini). Data ini adalah arsip pribadi untuk setiap staff yang login.</p>
+    <h3>Fitur Utama</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Aksi</th>
+                <th>Deskripsi</th>
+                <th style="width: 80px; text-align: center;">Contoh</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Dashboard Jumlah Case</td>
+                <td>
+                    Menampilkan 6 kategori case periode lama dengan jumlah masing-masing:<br>
+                    • <strong>Tidak Bersalah</strong> - Case closed yang tidak ada kesalahan<br>
+                    • <strong>Bersalah (Low)</strong> - Kesalahan tingkat ringan<br>
+                    • <strong>Bersalah (Medium)</strong> - Kesalahan tingkat sedang<br>
+                    • <strong>Bersalah (High)</strong> - Kesalahan tingkat berat<br>
+                    • <strong>Mistake</strong> - Case kategori mistake<br>
+                    • <strong>Livechat</strong> - Case kategori livechat<br><br>
+                    Klik kategori untuk masuk ke halaman detail list case.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Multi Search (Koma Separator)</td>
+                <td>
+                    Gunakan kotak pencarian untuk cari berdasarkan beberapa kata kunci sekaligus. Pisahkan kata kunci
+                    dengan koma tanpa spasi. Contoh: <code>CSA123,Jakarta,Bonus</code> akan mencari semua data yang
+                    mengandung "CSA123" ATAU "Jakarta" ATAU "Bonus". Klik tombol ✕ untuk hapus pencarian.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Filter Situs</td>
+                <td>
+                    Pilih situs dari dropdown untuk melihat hanya case dari situs tertentu. Pilih "(kosong)" untuk
+                    melihat semua situs. Filter ini bekerja bersamaan dengan pencarian.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Filter Periode</td>
+                <td>
+                    Pilih periode dari dropdown untuk melihat case periode tertentu (contoh: Januari s/d Juni 2024).
+                    Sistem hanya menampilkan periode LAMA (bukan periode aktif tahun ini). Filter otomatis terapkan saat
+                    pilihan diubah.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Filter Status Kesalahan</td>
+                <td>
+                    Pilih status kesalahan dari dropdown: Tidak Bersalah, Bersalah (Low), Bersalah (Medium), Bersalah
+                    (High), Mistake, Livechat. Filter ini mempersempit tampilan sesuai status yang dipilih.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Lihat Tabel Case</td>
+                <td>
+                    Menampilkan tabel dengan kolom: Topik ID, Topik (judul case), Situs, ID Staff, Gambaran Topik
+                    (thumbnail gambar), Tanggal Topik, Periode Topik, Status Topik, ID Auditor, dan tombol Action. Tabel
+                    bisa diurutkan dan dipaging.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>View Details (Tombol Info)</td>
+                <td>
+                    Klik tombol "Details" di kolom Action untuk melihat detail lengkap case: topik lengkap, gambar
+                    besar, semua post/komentar dalam case, status kesalahan final, dan kronologi diskusi. Halaman detail
+                    menampilkan percakapan antara auditor dan staff.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Recovery Case</td>
+                <td>
+                    Tombol untuk membuka kembali case yang sudah closed. Saat recovery, status case berubah dari
+                    "Closed" menjadi "On Progress" dan status kesalahan di-reset ke 0. Case akan masuk kembali ke daftar
+                    active cases untuk ditinjau ulang. Hanya tersedia di halaman detail case.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Clear Search (Tombol ✕)</td>
+                <td>
+                    Saat ada teks di kotak pencarian, tombol ✕ akan muncul di sebelah kanan kotak. Klik tombol ini untuk
+                    menghapus pencarian dan refresh tabel menampilkan semua data.
+                </td>
+                <td>-</td>
+            </tr>
+        </tbody>
+    </table>
+    <h3>Catatan Penting</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Aspek</th>
+                <th>Keterangan</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Periode Lama vs Periode Aktif</td>
+                <td>
+                    <strong>Periode Lama</strong> = Semua periode SELAIN tahun aktif saat ini.<br>
+                    <strong>Periode Aktif</strong> = Semua periode di tahun berjalan (tahun ini).<br>
+                    Contoh: di tahun 2025, periode lama adalah semua periode 2024 dan sebelumnya.
+                </td>
+            </tr>
+            <tr>
+                <td>Data Pribadi per Staff</td>
+                <td>
+                    Setiap staff yang login hanya melihat case yang <strong>dibuat untuk mereka</strong> (kolom
+                    created_for = ID staff yang login). Ini adalah riwayat pribadi, bukan semua case di sistem.
+                </td>
+            </tr>
+            <tr>
+                <td>6 Kategori Status Kesalahan</td>
+                <td>
+                    • <strong>1 = Tidak Bersalah</strong> (case closed, tidak ada penalty)<br>
+                    • <strong>2 = Bersalah (Low)</strong> (penalty ringan)<br>
+                    • <strong>3 = Bersalah (Medium)</strong> (penalty sedang)<br>
+                    • <strong>4 = Bersalah (High)</strong> (penalty berat)<br>
+                    • <strong>5 = Mistake</strong> (kategori khusus mistake)<br>
+                    • <strong>6 = Livechat</strong> (kategori khusus livechat)
+                </td>
+            </tr>
+            <tr>
+                <td>Multi Search Logic</td>
+                <td>
+                    Pencarian menggunakan logic <strong>OR</strong> (atau), bukan AND. Artinya jika Anda ketik
+                    <code>A,B,C</code>, sistem akan tampilkan semua data yang mengandung A atau B atau C. Sistem mencari
+                    di kolom: ID Staff, Situs, dan Nama Staff.
+                </td>
+            </tr>
+            <tr>
+                <td>Status Case</td>
+                <td>
+                    Semua case di halaman ini memiliki <strong>Status Case = 4 (Closed)</strong>. Case dengan status
+                    Open (1), On Progress (2), atau Pending (3) tidak ditampilkan di sini.
+                </td>
+            </tr>
+            <tr>
+                <td>Gambaran Topik (Thumbnail)</td>
+                <td>
+                    Kolom "Gambaran Topik" menampilkan thumbnail gambar case (jika ada). Gambar bisa berasal dari CDN
+                    atau storage lokal. Jika tidak ada gambar, ditampilkan teks "Tidak ada".
+                </td>
+            </tr>
+            <tr>
+                <td>Recovery Case - Efek</td>
+                <td>
+                    Saat recovery case:<br>
+                    • Status Case: Closed (4) → On Progress (2)<br>
+                    • Status Kesalahan: [apapun] → 0 (belum ditentukan)<br>
+                    • Recovery By: ID admin yang melakukan recovery<br><br>
+                    Case akan muncul kembali di daftar active cases untuk di-review ulang.
+                </td>
+            </tr>
+            <tr>
+                <td>Soft Delete</td>
+                <td>
+                    Sistem hanya menampilkan case dengan <code>soft_delete = 0</code>. Case yang sudah di-soft delete
+                    (nilai 1) tidak akan muncul di tabel.
+                </td>
+            </tr>
+            <tr>
+                <td>Filter Otomatis Terapkan</td>
+                <td>
+                    Saat Anda ubah pilihan di dropdown "Situs", "Periode", atau "Status Kesalahan", form otomatis submit
+                    dan tabel langsung refresh dengan filter yang baru. Tidak perlu klik tombol "Cari" lagi.
+                </td>
+            </tr>
+            <tr>
+                <td>Format Tanggal</td>
+                <td>
+                    Tanggal Topik ditampilkan dalam format <code>YYYY-MM-DD HH:MM:SS</code> (contoh: 2024-12-31
+                    14:30:00).
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+
+<section id="Reporting-ReportingPeriode">
+    <h2>Reporting (Reporting Periode)</h2>
+    <img src="images/reporting-periode.png" alt="Reporting Periode">
+    <p>Halaman untuk melihat laporan ringkasan (aggregasi) case forum per staff per periode dalam bentuk tabel. Anda
+        bisa membuat snapshot laporan dan mendownloadnya dalam format Excel.</p>
+    <h3>Fitur Utama</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Aksi</th>
+                <th>Deskripsi</th>
+                <th style="width: 80px; text-align: center;">Contoh</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Lihat Tabel Reporting</td>
+                <td>
+                    Menampilkan tabel ringkasan dengan kolom: ID Staff, Nama Staff, Periode, Situs, Status Tidak
+                    Bersalah, Status Bersalah (Low), Status Bersalah (Medium), Status Bersalah (High), Mistake,
+                    LiveChat, dan Total Case. Setiap baris adalah agregasi jumlah case per staff per situs per periode.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Multi Search (Koma Separator)</td>
+                <td>
+                    Gunakan kotak pencarian untuk cari berdasarkan beberapa kata kunci sekaligus. Pisahkan kata kunci
+                    dengan koma tanpa spasi. Contoh: <code>CSA123,Jakarta,20251</code> akan mencari semua data yang
+                    mengandung "CSA123" ATAU "Jakarta" ATAU "20251". Sistem mencari di kolom: ID Staff, Situs, dan Nama
+                    Staff. Klik tombol ✕ untuk hapus pencarian.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Filter Situs</td>
+                <td>
+                    Pilih situs dari dropdown untuk melihat hanya data dari situs tertentu. Pilih "(kosong)" untuk
+                    melihat semua situs. Filter ini bekerja bersamaan dengan pencarian multi-keyword.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Filter Periode</td>
+                <td>
+                    Pilih periode dari dropdown untuk melihat laporan periode tertentu (contoh: Januari s/d Juni 2025).
+                    Default menampilkan semua periode yang ada. Filter otomatis terapkan saat pilihan diubah.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Generate Report (Tombol Biru)</td>
+                <td>
+                    Klik tombol "Generate Report" untuk membuat snapshot laporan dari data case forum. Pilih Tahun dan
+                    Periode di form yang muncul, lalu klik "Generate". Sistem akan menghitung dan menyimpan ringkasan
+                    jumlah case per staff per situs. Jika sudah pernah generate periode yang sama, data lama akan
+                    dihapus dan diganti dengan data baru.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Pilih Tahun dan Periode (Generate)</td>
+                <td>
+                    Saat membuka form Generate Report, pilih tahun dulu dari dropdown. Dropdown periode akan aktif dan
+                    menampilkan periode yang tersedia untuk tahun tersebut. Setelah pilih periode, field "Bulan Dari"
+                    dan "Bulan Ke" otomatis terisi sebagai informasi range periode.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Export Report (Tombol Abu-abu)</td>
+                <td>
+                    Klik tombol "Export Report" untuk mendownload laporan dalam format Excel. Pilih Tahun dan Periode
+                    yang ingin diexport, lalu klik "Export". File Excel akan terdownload otomatis dengan nama format:
+                    <code>Periode[TAHUNPERIODE]-([TANGGAL]).xlsx</code>. Contoh:
+                    <code>Periode20251-(2025-12-31).xlsx</code>.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Pilih Tahun dan Periode (Export)</td>
+                <td>
+                    Sama seperti Generate, pilih tahun dulu lalu periode. Field "Bulan Dari" dan "Bulan Ke" otomatis
+                    terisi untuk konfirmasi range periode yang akan di-export.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Clear Search (Tombol ✕)</td>
+                <td>
+                    Saat ada teks di kotak pencarian, tombol ✕ akan muncul di sebelah kanan kotak. Klik tombol ini untuk
+                    menghapus pencarian dan refresh tabel menampilkan semua data.
+                </td>
+                <td>-</td>
+            </tr>
+        </tbody>
+    </table>
+    <h3>Catatan Penting</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Aspek</th>
+                <th>Keterangan</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Generate vs Export</td>
+                <td>
+                    <strong>Generate Report</strong> = Membuat/update data ringkasan di sistem (menyimpan snapshot).<br>
+                    <strong>Export Report</strong> = Download data ringkasan yang sudah di-generate ke file Excel.<br>
+                    <strong>PENTING:</strong> Anda harus Generate dulu sebelum bisa Export. Jika data periode belum
+                    di-generate, Export akan gagal (data tidak ditemukan).
+                </td>
+            </tr>
+            <tr>
+                <td>Multi Search Logic</td>
+                <td>
+                    Pencarian menggunakan logic <strong>OR</strong> (atau), bukan AND. Artinya jika Anda ketik
+                    <code>A,B,C</code>, sistem akan tampilkan semua data yang mengandung A atau B atau C. Sistem mencari
+                    di 3 kolom: ID Staff, Nama Staff, dan Site Situs.
+                </td>
+            </tr>
+            <tr>
+                <td>Format Nama File Excel</td>
+                <td>
+                    Nama file Excel otomatis dibuat dengan format:
+                    <code>Periode[TAHUN][PERIODE]-([TANGGAL_HARI_INI]).xlsx</code>.<br>
+                    Contoh untuk periode 1 tahun 2025 yang diexport tanggal 31 Desember 2025:
+                    <code>Periode20251-(2025-12-31).xlsx</code>
+                </td>
+            </tr>
+            <tr>
+                <td>Data yang Di-generate</td>
+                <td>
+                    Saat generate report, sistem mengambil data dari case forum (Forumaudit) untuk periode terpilih dan
+                    menghitung:<br>
+                    • Jumlah case Tidak Bersalah (status_kesalahan = 1, status_case = 4)<br>
+                    • Jumlah case Bersalah Low (status_kesalahan = 2, status_case = 4)<br>
+                    • Jumlah case Bersalah Medium (status_kesalahan = 3, status_case = 4)<br>
+                    • Jumlah case Bersalah High (status_kesalahan = 4, status_case = 4)<br>
+                    • Jumlah case Mistake (status_kesalahan = 5, status_case = 4)<br>
+                    • Jumlah case LiveChat (status_case = 4, use_topik = 1 atau 2, status_kesalahan = 2/3/4/6)<br>
+                    • Total Case (penjumlahan semua kategori di atas)
+                </td>
+            </tr>
+            <tr>
+                <td>Generate Ulang = Replace Data</td>
+                <td>
+                    Jika Anda generate report untuk periode yang sudah pernah di-generate sebelumnya, data lama akan
+                    <strong>dihapus</strong> dan diganti dengan data baru. Ini memastikan laporan selalu berisi data
+                    terbaru.
+                </td>
+            </tr>
+            <tr>
+                <td>Filter Otomatis Terapkan</td>
+                <td>
+                    Saat Anda ubah pilihan di dropdown "Situs" atau "Periode", form otomatis submit dan tabel langsung
+                    refresh dengan filter yang baru. Tidak perlu klik tombol "Cari" lagi.
+                </td>
+            </tr>
+            <tr>
+                <td>Grouping Data</td>
+                <td>
+                    Data di-group berdasarkan 3 kriteria:<br>
+                    • <strong>Site Situs</strong> (nama situs)<br>
+                    • <strong>ID Staff</strong> (created_for, diubah ke lowercase untuk konsistensi)<br>
+                    • <strong>Periode</strong> (format: YYYYP, contoh: 20251)<br><br>
+                    Artinya, satu staff bisa punya beberapa baris jika bekerja di beberapa situs.
+                </td>
+            </tr>
+            <tr>
+                <td>LiveChat Counting Logic</td>
+                <td>
+                    Case dihitung sebagai LiveChat jika memenuhi <strong>SEMUA</strong> kriteria berikut:<br>
+                    • status_case = 4 (Closed)<br>
+                    • use_topik = 1 atau 2<br>
+                    • status_kesalahan = 2, 3, 4, atau 6<br><br>
+                    Logic ini berbeda dari kategori lainnya yang hanya cek status_kesalahan.
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section id="Configure-DaftarSitus">
+    <h2>Configure (Daftar Situs)</h2>
+    <img src="images/configure-daftarsitus.png" alt="Daftar Situs">
+    <p>Halaman untuk mengelola data situs yang tersedia dalam sistem. Anda bisa melihat daftar semua situs, menambah
+        situs baru, mengedit data situs, atau menghapus situs yang tidak digunakan lagi.</p>
+    <h3>Fitur Utama</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Aksi</th>
+                <th>Deskripsi</th>
+                <th style="width: 80px; text-align: center;">Contoh</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Lihat Tabel Daftar Situs</td>
+                <td>
+                    Menampilkan tabel berisi daftar semua situs yang terdaftar dalam sistem. Tabel menampilkan informasi
+                    lengkap setiap situs seperti: Nama Situs, dan kolom aksi (Edit & Hapus). Data bisa dicari,
+                    diurutkan, dan dipaging untuk memudahkan navigasi.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Tambahkan Situs Baru</td>
+                <td>
+                    Klik tombol "Tambahkan Situs Baru" di pojok kanan atas untuk membuka halaman form input situs baru.
+                    Isi data situs yang diperlukan (seperti Nama Situs, dll), lalu simpan. Setelah berhasil disimpan,
+                    Anda akan diarahkan kembali ke halaman daftar situs dan data baru akan muncul di tabel.
+                </td>
+                <td>
+                    <button class="img-trigger-btn" title="Lihat Contoh Gambar" data-src="images/configure-tambahsitus.png">
+                        <i class="fa-solid fa-image"></i>
+                    </button>
+                </td>
+            </tr>
+            <tr>
+                <td>Edit Situs (Tombol Kuning/Pensil)</td>
+                <td>
+                    Klik tombol Edit (icon pensil berwarna kuning) di kolom aksi untuk mengubah data situs. Anda akan
+                    diarahkan ke halaman form edit yang sudah terisi dengan data situs saat ini. Ubah data yang
+                    diperlukan, lalu simpan. Data situs akan diupdate dan tabel otomatis refresh.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Hapus Situs (Tombol Merah/Trash)</td>
+                <td>
+                    Klik tombol Hapus (icon trash berwarna merah) di kolom aksi untuk menghapus situs. Akan muncul popup
+                    konfirmasi: "Apakah anda yakin? Anda tidak akan dapat mengembalikan ini!" dengan pilihan "Ya,
+                    Hapus!" atau "Cancel". Jika klik "Ya, Hapus!", situs akan dihapus permanent dari sistem dan tabel
+                    otomatis refresh. Jika klik "Cancel", tidak ada perubahan.
+                </td>
+                <td>-</td>
+            </tr>
+        </tbody>
+    </table>
+    <h3>Catatan Penting</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Aspek</th>
+                <th>Keterangan</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Konfirmasi Hapus Situs</td>
+                <td>
+                    Penghapusan situs menggunakan <strong>konfirmasi 2 langkah</strong> untuk menghindari kesalahan.
+                    Setelah klik tombol Hapus, popup SweetAlert akan muncul meminta konfirmasi final.
+                    <strong>PERHATIAN:</strong> Data yang sudah dihapus tidak bisa dikembalikan (permanent delete).
+                </td>
+            </tr>
+            <tr>
+                <td>Auto Reload Tabel</td>
+                <td>
+                    Setelah hapus situs berhasil, tabel otomatis refresh (reload via AJAX) untuk menampilkan data
+                    terbaru tanpa perlu reload halaman penuh. Ini membuat proses lebih cepat dan smooth.
+                </td>
+            </tr>
+            <tr>
+                <td>Notifikasi Sukses/Error</td>
+                <td>
+                    Sistem menampilkan notifikasi toast (pojok kanan atas) setelah setiap aksi:<br>
+                    • <strong>Success</strong> - Notifikasi hijau jika hapus berhasil<br>
+                    • <strong>Error</strong> - Notifikasi merah jika hapus gagal (biasanya karena masalah sistem atau
+                    situs masih digunakan)<br>
+                    Jika muncul error, hubungi Administrator.
+                </td>
+            </tr>
+            <tr>
+                <td>Data Situs dan Relasi</td>
+                <td>
+                    Data situs yang dikelola di halaman ini digunakan di banyak fitur lain dalam sistem (seperti: filter
+                    situs, KPI per situs, laporan per situs, dll). <strong>PENTING:</strong> Jangan hapus situs yang
+                    masih aktif atau masih memiliki data terkait (staff, transaksi, case) untuk menghindari error di
+                    fitur lain.
+                </td>
+            </tr>
+            <tr>
+                <td>Fitur Tabel Standar</td>
+                <td>
+                    Tabel memiliki fitur standar DataTable:<br>
+                    • <strong>Search</strong> - Kotak pencarian untuk cari situs berdasarkan nama<br>
+                    • <strong>Sort</strong> - Klik header kolom untuk urutkan data (ascending/descending)<br>
+                    • <strong>Pagination</strong> - Pilih jumlah data per halaman (10/25/50/100/Show all)<br>
+                    • <strong>Info</strong> - Menampilkan info halaman (contoh: "Menampilkan halaman 1 dari 3")
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section id="Configure-DaftarJabatan">
+    <h2>Configure (Daftar Jabatan)</h2>
+    <img src="images/configure-daftarjabatan.png" alt="Daftar Jabatan">
+    <p>Halaman untuk mengelola data jabatan yang tersedia dalam sistem. Anda bisa melihat daftar semua jabatan, menambah
+        jabatan baru, mengedit data jabatan, atau menghapus jabatan yang tidak digunakan lagi.</p>
+    <h3>Fitur Utama</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Aksi</th>
+                <th>Deskripsi</th>
+                <th style="width: 80px; text-align: center;">Contoh</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Lihat Tabel Daftar Jabatan</td>
+                <td>
+                    Menampilkan tabel berisi daftar semua jabatan yang terdaftar dalam sistem. Tabel menampilkan
+                    informasi lengkap setiap jabatan seperti: Nama Jabatan, dan kolom aksi (Edit & Hapus). Data bisa
+                    dicari, diurutkan, dan dipaging untuk memudahkan navigasi.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Tambahkan Jabatan Baru</td>
+                <td>
+                    Klik tombol "Tambahkan Jabatan Baru" di pojok kanan atas untuk membuka halaman form input jabatan
+                    baru. Isi data jabatan yang diperlukan (seperti Nama Jabatan, dll), lalu simpan. Setelah berhasil
+                    disimpan, Anda akan diarahkan kembali ke halaman daftar jabatan dan data baru akan muncul di tabel.
+                </td>
+                <td>
+                    <button class="img-trigger-btn" title="Lihat Contoh Gambar"
+                        data-src="images/configure-tambahjabatan.png">
+                        <i class="fa-solid fa-image"></i>
+                    </button>
+                </td>
+            </tr>
+            <tr>
+                <td>Edit Jabatan (Tombol Kuning/Pensil)</td>
+                <td>
+                    Klik tombol Edit (icon pensil berwarna kuning) di kolom aksi untuk mengubah data jabatan. Anda akan
+                    diarahkan ke halaman form edit yang sudah terisi dengan data jabatan saat ini. Ubah data yang
+                    diperlukan, lalu simpan. Data jabatan akan diupdate dan tabel otomatis refresh.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Hapus Jabatan (Tombol Merah/Trash)</td>
+                <td>
+                    Klik tombol Hapus (icon trash berwarna merah) di kolom aksi untuk menghapus jabatan. Akan muncul
+                    popup konfirmasi: "Apakah anda yakin? Anda tidak akan dapat mengembalikan ini!" dengan pilihan "Ya,
+                    Hapus!" atau "Cancel". Jika klik "Ya, Hapus!", jabatan akan dihapus permanent dari sistem dan tabel
+                    otomatis refresh. Jika klik "Cancel", tidak ada perubahan.
+                </td>
+                <td>-</td>
+            </tr>
+        </tbody>
+    </table>
+    <h3>Catatan Penting</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Aspek</th>
+                <th>Keterangan</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Konfirmasi Hapus Jabatan</td>
+                <td>
+                    Penghapusan jabatan menggunakan <strong>konfirmasi 2 langkah</strong> untuk menghindari kesalahan.
+                    Setelah klik tombol Hapus, popup SweetAlert akan muncul meminta konfirmasi final.
+                    <strong>PERHATIAN:</strong> Data yang sudah dihapus tidak bisa dikembalikan (permanent delete).
+                </td>
+            </tr>
+            <tr>
+                <td>Auto Reload Tabel</td>
+                <td>
+                    Setelah hapus jabatan berhasil, tabel otomatis refresh (reload via AJAX) untuk menampilkan data
+                    terbaru tanpa perlu reload halaman penuh. Ini membuat proses lebih cepat dan smooth.
+                </td>
+            </tr>
+            <tr>
+                <td>Notifikasi Sukses/Error</td>
+                <td>
+                    Sistem menampilkan notifikasi toast (pojok kanan atas) setelah setiap aksi:<br>
+                    • <strong>Success</strong> - Notifikasi hijau jika hapus berhasil<br>
+                    • <strong>Error</strong> - Notifikasi merah jika hapus gagal (biasanya karena masalah sistem atau
+                    jabatan masih digunakan)<br>
+                    Jika muncul error, hubungi Administrator.
+                </td>
+            </tr>
+            <tr>
+                <td>Data Jabatan dan Relasi</td>
+                <td>
+                    Data jabatan yang dikelola di halaman ini digunakan di banyak fitur lain dalam sistem (seperti: KPI
+                    per Jabatan, staff dengan jabatan tertentu, filter laporan per jabatan, dll).
+                    <strong>PENTING:</strong> Jangan hapus jabatan yang masih aktif atau masih memiliki staff terkait
+                    untuk menghindari error di fitur lain.
+                </td>
+            </tr>
+            <tr>
+                <td>Fitur Tabel Standar</td>
+                <td>
+                    Tabel memiliki fitur standar DataTable:<br>
+                    • <strong>Search</strong> - Kotak pencarian untuk cari jabatan berdasarkan nama<br>
+                    • <strong>Sort</strong> - Klik header kolom untuk urutkan data (ascending/descending)<br>
+                    • <strong>Pagination</strong> - Pilih jumlah data per halaman (10/25/50/100/Show all)<br>
+                    • <strong>Info</strong> - Menampilkan info halaman (contoh: "Menampilkan halaman 1 dari 3")
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section id="Configure-DaftarStaff">
+    <h2>Configure (Daftar Staff)</h2>
+    <img src="images/configure-daftarstaff.png" alt="Daftar Staff">
+    <p>Halaman untuk mengelola data staff yang terdaftar dalam sistem. Anda bisa melihat daftar semua staff, menambah
+        staff baru, mengedit data staff, menghapus staff, mengatur hak akses menu per staff, dan membuat riwayat situs
+        untuk staff.</p>
+    <h3>Fitur Utama</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Aksi</th>
+                <th>Deskripsi</th>
+                <th style="width: 80px; text-align: center;">Contoh</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Lihat Tabel Daftar Staff</td>
+                <td>
+                    Menampilkan tabel berisi daftar semua staff yang terdaftar dalam sistem. Tabel menampilkan informasi
+                    lengkap setiap staff seperti: ID Admin, Nama Staff, Email, ID Situs, Jabatan, Status, dan kolom aksi
+                    (Edit & Hapus). Data bisa dicari, diurutkan, dan dipaging untuk memudahkan navigasi.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Tambahkan Staff Baru</td>
+                <td>
+                    Klik tombol "Tambahkan Staff Baru" (biru) di pojok kanan atas untuk membuka halaman form input staff
+                    baru. Isi semua data staff yang diperlukan (ID Admin, Nama, Email, Password, ID Situs, Jabatan,
+                    Tanggal Join, dll), lalu simpan. Setelah berhasil disimpan, Anda akan diarahkan kembali ke halaman
+                    daftar staff dan data baru akan muncul di tabel.
+                </td>
+                <td>
+                    <button class="img-trigger-btn" title="Lihat Contoh Gambar" data-src="images/configure-tambahstaff.png">
+                        <i class="fa-solid fa-image"></i>
+                    </button>
+                </td>
+            </tr>
+            <tr>
+                <td>Assign Menu (Tombol Hijau)</td>
+                <td>
+                    Klik tombol "Assign Menu" untuk membuka modal pengaturan hak akses menu per staff. Pilih ID Admin
+                    dari dropdown (bisa diketik untuk cari cepat), sistem otomatis menampilkan checkbox menu yang
+                    tersedia. Centang menu yang ingin diberikan akses ke staff tersebut, lalu klik "Simpan". Staff hanya
+                    bisa mengakses menu yang sudah dicentang.
+                </td>
+                <td>
+                    <button class="img-trigger-btn" title="Lihat Contoh Gambar" data-src="images/configure-hakakses.png">
+                        <i class="fa-solid fa-image"></i>
+                    </button>
+                </td>
+            </tr>
+            <tr>
+                <td>Auto-Fill Checkbox Menu</td>
+                <td>
+                    Saat memilih ID Admin di modal "Assign Menu", sistem otomatis mengambil data hak akses menu yang
+                    sudah disimpan sebelumnya untuk staff tersebut. Checkbox menu yang sudah pernah di-assign akan
+                    otomatis tercentang. Anda bisa menambah/mengurangi akses dengan centang/uncheck, lalu simpan ulang.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Edit Staff (Tombol Kuning/Pensil)</td>
+                <td>
+                    Klik tombol Edit (icon pensil berwarna kuning) di kolom aksi untuk mengubah data staff. Anda akan
+                    diarahkan ke halaman form edit yang sudah terisi dengan data staff saat ini. Ubah data yang
+                    diperlukan (nama, email, jabatan, situs, dll), lalu simpan. Data staff akan diupdate dan tabel
+                    otomatis refresh.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Hapus Staff (Tombol Merah/Trash)</td>
+                <td>
+                    Klik tombol Hapus (icon trash berwarna merah) di kolom aksi untuk menghapus staff. Akan muncul popup
+                    konfirmasi: "Apakah anda yakin? Anda tidak akan dapat mengembalikan ini!" dengan pilihan "Ya,
+                    Hapus!" atau "Cancel". Jika klik "Ya, Hapus!", staff akan dihapus permanent dari sistem dan tabel
+                    otomatis refresh. Jika klik "Cancel", tidak ada perubahan.
+                </td>
+                <td>-</td>
+            </tr>
+        </tbody>
+    </table>
+    <h3>Catatan Penting</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Aspek</th>
+                <th>Keterangan</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Assign Menu - Datalist Autocomplete</td>
+                <td>
+                    Modal "Assign Menu" menggunakan datalist (autocomplete) untuk memudahkan pencarian staff. Ketik
+                    beberapa huruf dari ID Admin atau Nama Staff, lalu pilih dari dropdown yang muncul. Ini lebih cepat
+                    daripada scroll manual di dropdown panjang.
+                </td>
+            </tr>
+            <tr>
+                <td>Multi-ID Admin Support</td>
+                <td>
+                    Sistem mendukung staff dengan <strong>multi-ID admin</strong> (beberapa ID untuk satu orang). Di
+                    datalist "Assign Menu", setiap ID admin akan muncul dengan format: <code>ID - Nama Staff</code>
+                    untuk memudahkan identifikasi.
+                </td>
+            </tr>
+            <tr>
+                <td>Auto-Reset Checkbox</td>
+                <td>
+                    Saat memilih ID Admin baru di modal "Assign Menu", semua checkbox menu otomatis di-reset (uncheck
+                    semua) dulu, baru kemudian sistem load data privilege staff yang dipilih dan auto-centang menu yang
+                    sesuai. Ini memastikan tidak ada checkbox yang tertinggal dari staff sebelumnya.
+                </td>
+            </tr>
+            <tr>
+                <td>Generate Site History - Purpose</td>
+                <td>
+                    Fitur "Generate Site History" digunakan untuk membuat data historis perpindahan situs staff. Ini
+                    penting untuk tracking: kapan staff mulai di situs tertentu, pernah pindah situs atau tidak, dll.
+                    Sistem hanya membuat history untuk staff yang <strong>belum punya riwayat</strong> (tidak akan
+                    duplikat). History dibuat dengan start_date = tanggal_join dan end_date = NULL (artinya masih aktif
+                    di situs tersebut).
+                </td>
+            </tr>
+            <tr>
+                <td>Konfirmasi Hapus Staff</td>
+                <td>
+                    Penghapusan staff menggunakan <strong>konfirmasi 2 langkah</strong> untuk menghindari kesalahan.
+                    Setelah klik tombol Hapus, popup SweetAlert akan muncul meminta konfirmasi final.
+                    <strong>PERHATIAN:</strong> Data yang sudah dihapus tidak bisa dikembalikan (permanent delete).
+                    Hapus staff juga akan menghapus semua data terkait (privilege menu, riwayat, dll).
+                </td>
+            </tr>
+            <tr>
+                <td>Auto Reload Tabel</td>
+                <td>
+                    Setelah hapus staff berhasil, tabel otomatis refresh (reload via AJAX) untuk menampilkan data
+                    terbaru tanpa perlu reload halaman penuh. Ini membuat proses lebih cepat dan smooth.
+                </td>
+            </tr>
+            <tr>
+                <td>Notifikasi Sukses/Error</td>
+                <td>
+                    Sistem menampilkan notifikasi toast (pojok kanan atas) setelah setiap aksi:<br>
+                    • <strong>Success</strong> - Notifikasi hijau jika aksi berhasil<br>
+                    • <strong>Error</strong> - Notifikasi merah jika aksi gagal<br>
+                    Untuk "Generate Site History", muncul popup SweetAlert dengan detail: jumlah staff diproses dan
+                    jumlah riwayat dibuat.
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section id="Configure-Topik">
+    <h2>Configure (Topik)</h2>
+    <img src="images/configure-topik.png" alt="Topik">
+    <p>Halaman untuk mengelola topik-topik yang tersedia dalam sistem forum. Anda bisa melihat daftar semua topik,
+        menambah topik baru, mengedit judul atau status topik, menghapus topik, dan mencari topik dengan mudah.</p>
+    <h3>Fitur Utama</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Aksi</th>
+                <th>Deskripsi</th>
+                <th style="width: 80px; text-align: center;">Contoh</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Lihat Tabel Daftar Topik</td>
+                <td>
+                    Menampilkan tabel berisi daftar semua topik yang terdaftar dalam sistem. Tabel menampilkan kolom:
+                    Nomor urut, Judul Topik, Status (badge hijau untuk Aktif, abu-abu untuk Nonaktif), dan kolom Action
+                    (Edit & Hapus). Data ditampilkan dengan pagination (halaman) untuk memudahkan navigasi.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Tambah Topik Baru</td>
+                <td>
+                    Klik tombol "Tambah Topik Baru" (biru) di pojok kanan atas untuk membuka halaman form input topik
+                    baru. Isi Judul Topik dan pilih Status (Aktif/Nonaktif), lalu simpan. Setelah berhasil disimpan,
+                    Anda akan diarahkan kembali ke halaman daftar topik dengan notifikasi sukses dan data baru akan
+                    muncul di tabel.
+                </td>
+                <td>
+                    <button class="img-trigger-btn" title="Lihat Contoh Gambar" data-src="images/configure-tambahtopik.png">
+                        <i class="fa-solid fa-image"></i>
+                    </button>
+                </td>
+            </tr>
+            <tr>
+                <td>Search/Filter Topik</td>
+                <td>
+                    Gunakan kotak pencarian di atas tabel untuk mencari topik berdasarkan judul. Ketik kata kunci di
+                    kotak "Search...", lalu klik tombol "Cari". Tabel akan menampilkan hanya topik yang mengandung kata
+                    kunci tersebut. Kosongkan kotak pencarian dan klik "Cari" lagi untuk melihat semua topik.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Edit Topik (Tombol Kuning)</td>
+                <td>
+                    Klik tombol "Edit" (kuning/warning) di kolom Action untuk mengubah data topik. Anda akan diarahkan
+                    ke halaman form edit yang sudah terisi dengan data topik saat ini (judul dan status). Ubah data yang
+                    diperlukan, lalu simpan. Data topik akan diupdate dan Anda akan diarahkan kembali ke halaman daftar
+                    dengan notifikasi sukses.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Hapus Topik (Tombol Merah)</td>
+                <td>
+                    Klik tombol "Hapus" (merah/danger) di kolom Action untuk menghapus topik. Akan muncul popup
+                    konfirmasi browser: "Hapus topik ini?" dengan pilihan "OK" atau "Cancel". Jika klik "OK", topik akan
+                    dihapus permanent dari sistem dan halaman akan refresh menampilkan data terbaru. Jika klik "Cancel",
+                    tidak ada perubahan.
+                </td>
+                <td>-</td>
+            </tr>
+        </tbody>
+    </table>
+    <h3>Catatan Penting</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Aspek</th>
+                <th>Keterangan</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Status Topik (Badge)</td>
+                <td>
+                    Setiap topik memiliki status yang ditampilkan dalam bentuk badge berwarna:<br>
+                    • <strong>Badge Hijau (bg-success)</strong> = Topik Aktif (status = 1)<br>
+                    • <strong>Badge Abu-abu (bg-secondary)</strong> = Topik Nonaktif (status = 0)<br>
+                    Status ini mengontrol apakah topik tersebut bisa dipilih saat membuat case forum baru atau tidak.
+                    Hanya topik aktif yang bisa digunakan.
+                </td>
+            </tr>
+            <tr>
+                <td>Konfirmasi Hapus Topik</td>
+                <td>
+                    Penghapusan topik menggunakan konfirmasi browser standard (JavaScript confirm). Setelah klik tombol
+                    Hapus, browser akan menampilkan popup konfirmasi dengan teks "Hapus topik ini?".
+                    <strong>PERHATIAN:</strong> Data yang sudah dihapus tidak bisa dikembalikan (permanent delete).
+                    Jangan hapus topik yang masih digunakan dalam case forum untuk menghindari error.
+                </td>
+            </tr>
+            <tr>
+                <td>Search Logic</td>
+                <td>
+                    Pencarian (search) mencari kata kunci di kolom <strong>Judul Topik</strong>. Sistem mencari apakah
+                    kata kunci ada di dalam judul (partial match), tidak perlu ketik judul lengkap. Contoh: ketik
+                    "Bonus" akan menemukan "Bonus Cashback", "Request Bonus", dll.
+                </td>
+            </tr>
+            <tr>
+                <td>Pagination Kustom</td>
+                <td>
+                    Tabel menggunakan pagination kustom tanpa panah « » (previous/next). Hanya menampilkan nomor halaman
+                    yang bisa diklik. Di bawah pagination ada info "Showing X to Y of Z entries" untuk informasi range
+                    data yang ditampilkan. Default 15 data per halaman.
+                </td>
+            </tr>
+            <tr>
+                <td>Notifikasi Sukses</td>
+                <td>
+                    Setelah aksi tambah, edit, atau hapus berhasil, halaman akan menampilkan <strong>alert
+                        hijau</strong> di atas tabel dengan pesan konfirmasi sukses. Alert ini otomatis muncul dari
+                    session flash message. Ini memastikan Anda tahu aksi sudah berhasil dilakukan.
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section id="Configure-MigrasiUser">
+    <h2>Configure (Migrasi User)</h2>
+    <img src="images/configure-migratedb.png" alt="Migrasi User">
+    <p>Halaman untuk memindahkan data antar ID Admin atau ID Auditor. Fitur ini digunakan saat ada perubahan ID staff
+        atau saat ingin menggabungkan data dari ID lama ke ID baru. Sistem akan otomatis memindahkan semua data terkait
+        dan recalculate KPI.</p>
+    <h3>Fitur Utama</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Aksi</th>
+                <th>Deskripsi</th>
+                <th style="width: 80px; text-align: center;">Contoh</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Migrasi ID Admin (Sesama Staff)</td>
+                <td>
+                    Form pertama untuk memindahkan data antar ID Admin yang merupakan orang yang sama (nama dan email
+                    harus identik). Pilih "ID Admin Dari" (ID lama) dan "ID Admin Tujuan" (ID baru) menggunakan
+                    autocomplete. Klik "Submit" dan konfirmasi. Sistem akan memindahkan semua data case forum dan
+                    absensi dari ID lama ke ID baru, lalu otomatis recalculate KPI.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Migrasi Auditor (Sesama Auditor)</td>
+                <td>
+                    Form kedua untuk memindahkan data antar ID Auditor yang merupakan orang yang sama (nama dan email
+                    harus identik). Pilih "ID Auditor Dari" dan "ID Auditor Tujuan" menggunakan autocomplete. Klik
+                    "Submit" dan konfirmasi. Sistem akan memindahkan semua case yang dibuat oleh auditor tersebut dan
+                    data absensi yang di-create/edit/delete oleh auditor, lalu otomatis recalculate KPI.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Migrasi Divisi (Antar Staff Berbeda)</td>
+                <td>
+                    Form ketiga untuk memindahkan data antar ID Admin yang BERBEDA (bisa beda nama, beda email, beda
+                    orang). Pilih "ID Divisi Dari" dan "ID Divisi Tujuan" menggunakan autocomplete. Klik "Submit" dan
+                    konfirmasi. Sistem akan memindahkan semua data case forum, post, dan absensi dari ID Dari ke ID
+                    Tujuan (nama dan situs akan ikut diganti sesuai ID Tujuan), lalu otomatis recalculate KPI.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Autocomplete ID Admin/Auditor</td>
+                <td>
+                    Semua form menggunakan datalist (autocomplete) untuk memudahkan pencarian. Ketik beberapa huruf dari
+                    ID Admin/Auditor, lalu pilih dari dropdown yang muncul. Ini lebih cepat daripada scroll manual.
+                    Format dropdown: <code>ID - Nama Staff</code>.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Konfirmasi Submit</td>
+                <td>
+                    Setiap form memiliki tombol "Submit" (biru). Saat diklik, browser akan menampilkan popup konfirmasi:
+                    "Apa Anda Yakin?" dengan pilihan "OK" atau "Cancel". Klik "OK" untuk lanjutkan migrasi, atau
+                    "Cancel" untuk batalkan. Setelah konfirmasi, proses migrasi berjalan dan halaman akan refresh dengan
+                    notifikasi hasil.
+                </td>
+                <td>-</td>
+            </tr>
+        </tbody>
+    </table>
+    <h3>Catatan Penting</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Aspek</th>
+                <th>Keterangan</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Perbedaan 3 Jenis Migrasi</td>
+                <td>
+                    • <strong>Migrasi ID Admin</strong> = Untuk staff yang sama tapi ganti ID (contoh: typo ID, ID
+                    duplikat). Nama & email HARUS sama.<br>
+                    • <strong>Migrasi Auditor</strong> = Untuk auditor yang sama tapi ganti ID. Nama & email HARUS
+                    sama.<br>
+                    • <strong>Migrasi Divisi</strong> = Untuk pindahkan data antar staff BERBEDA (boleh beda
+                    nama/email). Tidak ada validasi nama/email.
+                </td>
+            </tr>
+            <tr>
+                <td>Validasi Nama dan Email</td>
+                <td>
+                    Untuk <strong>Migrasi ID Admin</strong> dan <strong>Migrasi Auditor</strong>, sistem melakukan
+                    validasi ketat:<br>
+                    • Nama staff/auditor dari ID Dari dan ID Tujuan HARUS identik (case-sensitive, spasi di-trim)<br>
+                    • Email dari ID Dari dan ID Tujuan HARUS identik (case-insensitive, lowercase comparison)<br>
+                    Jika tidak sama, muncul error: "Nama dan Email harus sama untuk migrasi". Ini untuk memastikan
+                    migrasi hanya untuk orang yang sama.
+                </td>
+            </tr>
+            <tr>
+                <td>Data yang Dipindahkan</td>
+                <td>
+                    <strong>Migrasi ID Admin:</strong><br>
+                    • Case Forum (Forumaudit) - kolom created_for<br>
+                    • Post Forum (Forumauditpost) - kolom updated_by<br>
+                    • Absensi (Absensi) - kolom id_admin, nama_staff, id_situs<br><br>
+                    <strong>Migrasi Auditor:</strong><br>
+                    • Case Forum (Forumaudit) - kolom created_by<br>
+                    • Absensi (Absensi) - kolom created_by, edited_by, deleted_by<br><br>
+                    <strong>Migrasi Divisi:</strong><br>
+                    • Case Forum (Forumaudit) - kolom created_for<br>
+                    • Post Forum (Forumauditpost) - kolom updated_by<br>
+                    • Absensi (Absensi) - kolom id_admin, nama_staff, id_situs
+                </td>
+            </tr>
+            <tr>
+                <td>Auto KPI Recalculation</td>
+                <td>
+                    Setelah migrasi berhasil, sistem <strong>otomatis recalculate KPI</strong> untuk ID Tujuan. Ini
+                    memastikan bonus KPI staff/auditor akurat setelah data dipindahkan. Proses recalculation berjalan
+                    otomatis di background untuk semua user dengan nama dan email yang sama (support multi-ID admin).
+                </td>
+            </tr>
+            <tr>
+                <td>Transaction & Rollback (Migrasi Divisi)</td>
+                <td>
+                    Migrasi Divisi menggunakan <strong>database transaction</strong>. Artinya, jika terjadi error di
+                    tengah proses (misalnya gagal update salah satu tabel), semua perubahan akan di-rollback
+                    (dibatalkan) agar data tidak rusak. Migrasi hanya sukses jika SEMUA tabel berhasil diupdate.
+                </td>
+            </tr>
+            <tr>
+                <td>Notifikasi Hasil</td>
+                <td>
+                    Setelah submit, halaman akan redirect ke halaman Migrasi dengan notifikasi:<br>
+                    • <strong>Alert Hijau (Success)</strong> - Jika migrasi berhasil, dengan jumlah record yang
+                    dipindahkan + "KPI auto recalculated"<br>
+                    • <strong>Alert Merah (Danger)</strong> - Jika migrasi gagal (ID tidak ditemukan, validasi
+                    nama/email gagal, tidak ada data yang cocok, atau error sistem)
+                </td>
+            </tr>
+            <tr>
+                <td>Tidak Ada Data yang Cocok</td>
+                <td>
+                    Jika tidak ada data yang cocok untuk dimigrasi (contoh: ID Dari tidak punya data sama sekali, atau
+                    filter nama tidak match), sistem akan menampilkan error: "Tidak ada data yang cocok untuk
+                    dimigrasi." Pastikan ID Dari memang punya data sebelum melakukan migrasi.
+                </td>
+            </tr>
+            <tr>
+                <td>PERHATIAN: Migrasi Permanent</td>
+                <td>
+                    Proses migrasi adalah <strong>PERMANENT dan TIDAK BISA DI-UNDO</strong>. Setelah data dipindahkan,
+                    tidak ada cara otomatis untuk kembalikan ke ID lama. Pastikan Anda sudah yakin dan memilih ID yang
+                    benar sebelum klik "Submit". Gunakan fitur ini dengan hati-hati, sebaiknya konsultasi dulu dengan
+                    Administrator.
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section id="Configure-ResetPaswword">
+    <h2>Configure (Reset Password)</h2>
+    <img src="images/configure-resetpassword.png" alt="Reset Password">
+    <p>Halaman untuk mereset password user/staff lain oleh Administrator. Fitur ini digunakan saat staff lupa password
+        atau perlu ganti password dengan segera. Administrator bisa memilih user mana yang akan direset passwordnya,
+        lalu menentukan password baru.</p>
+    <h3>Fitur Utama</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Aksi</th>
+                <th>Deskripsi</th>
+                <th style="width: 80px; text-align: center;">Contoh</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Pilih User ID (Autocomplete)</td>
+                <td>
+                    Ketik beberapa huruf dari ID Admin atau Nama Staff di kotak "Diketik dan Pilih Nama ID Admin".
+                    Sistem akan menampilkan dropdown autocomplete dengan format: <code>ID - Nama Staff</code>. Pilih
+                    user yang ingin direset passwordnya dari dropdown. Field ini wajib diisi (required).
+                </td>
+                <td>
+                    <button class="img-trigger-btn" title="Lihat Contoh Gambar"
+                        data-src="images/reset-password-autocomplete.png">
+                        <i class="fa-solid fa-image"></i>
+                    </button>
+                </td>
+            </tr>
+            <tr>
+                <td>Input Password Baru</td>
+                <td>
+                    Ketik password baru untuk user yang dipilih di field "Password Baru". Password harus memenuhi syarat
+                    minimal (biasanya minimal 8 karakter). Field ini bertipe password (karakter tidak terlihat untuk
+                    keamanan). Field ini wajib diisi (required). Jika ada error validasi, pesan error akan muncul
+                    berwarna merah di bawah field.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Konfirmasi Password Baru</td>
+                <td>
+                    Ketik ulang password baru yang sama persis di field "Konfirmasi Password Baru". Ini untuk memastikan
+                    Anda tidak salah ketik password. Password di field ini harus identik (match) dengan field "Password
+                    Baru". Jika tidak match, sistem akan menampilkan error saat submit. Field ini wajib diisi
+                    (required).
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Submit Reset Password</td>
+                <td>
+                    Setelah semua field terisi dengan benar, klik tombol "Submit" (biru) untuk mereset password. Sistem
+                    akan validasi: user ID valid, password memenuhi syarat, dan konfirmasi password match. Jika semua
+                    valid, password user akan direset dan muncul notifikasi sukses (hijau). Jika ada error, muncul
+                    notifikasi error (merah) dengan penjelasan masalah.
+                </td>
+                <td>
+                    <button class="img-trigger-btn" title="Lihat Contoh Gambar"
+                        data-src="images/reset-password-submit.png">
+                        <i class="fa-solid fa-image"></i>
+                    </button>
+                </td>
+            </tr>
+            <tr>
+                <td>Batal (Cancel)</td>
+                <td>
+                    Klik tombol "Batal" (merah) untuk membatalkan reset password dan kembali ke halaman Dashboard. Tidak
+                    ada perubahan yang disimpan. Gunakan tombol ini jika Anda berubah pikiran atau salah masuk ke
+                    halaman reset password.
+                </td>
+                <td>-</td>
+            </tr>
+        </tbody>
+    </table>
+    <h3>Catatan Penting</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Aspek</th>
+                <th>Keterangan</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Password Validation</td>
+                <td>
+                    Password baru harus memenuhi syarat yang ditentukan sistem (contoh: minimal 8 karakter, kombinasi
+                    huruf dan angka, dll). Jika tidak memenuhi syarat, sistem akan menampilkan error validation berwarna
+                    merah di bawah field "Password Baru" dengan penjelasan apa yang salah. Contoh error: "Password
+                    minimal 8 karakter".
+                </td>
+            </tr>
+            <tr>
+                <td>Konfirmasi Password Harus Match</td>
+                <td>
+                    Field "Password Baru" dan "Konfirmasi Password Baru" harus <strong>identik 100%</strong>
+                    (case-sensitive, termasuk spasi dan karakter khusus). Jika tidak match, sistem akan menampilkan
+                    error saat submit. Ketik dengan hati-hati atau gunakan copy-paste untuk memastikan sama persis.
+                </td>
+            </tr>
+            <tr>
+                <td>Autocomplete untuk User Selection</td>
+                <td>
+                    Datalist autocomplete memudahkan pencarian user. Ketik beberapa huruf saja, sistem akan filter dan
+                    tampilkan user yang cocok. Ini lebih cepat daripada scroll manual di dropdown panjang. Format
+                    dropdown: <code>ID Admin - Nama Staff</code> untuk memudahkan identifikasi.
+                </td>
+            </tr>
+            <tr>
+                <td>Notifikasi Sukses/Error</td>
+                <td>
+                    Setelah submit, halaman akan reload dengan notifikasi:<br>
+                    • <strong>Alert Hijau (Success)</strong> - "Password berhasil direset" jika reset berhasil<br>
+                    • <strong>Alert Merah (Error)</strong> - Pesan error jika reset gagal (contoh: user tidak ditemukan,
+                    password tidak valid, konfirmasi tidak match, dll)<br>
+                    Notifikasi muncul dari session flash message dan tetap tampil hingga halaman di-refresh ulang.
+                </td>
+            </tr>
+            <tr>
+                <td>Autocomplete OFF</td>
+                <td>
+                    Field password menggunakan <code>autocomplete="off"</code> untuk disable browser autofill. Ini
+                    mencegah browser menyimpan atau auto-fill password (keamanan). Anda harus ketik manual setiap kali,
+                    tidak bisa pakai autofill dari browser.
+                </td>
+            </tr>
+            <tr>
+                <td>Reset untuk User Lain, Bukan Self-Reset</td>
+                <td>
+                    Halaman ini adalah untuk Administrator mereset password <strong>user lain</strong>, bukan untuk user
+                    mereset password sendiri. Jika staff ingin ganti password sendiri, gunakan halaman "Ganti Password"
+                    atau "Profile Settings" (beda halaman). Di halaman ini, Administrator bisa pilih user mana saja yang
+                    ingin direset passwordnya.
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section id="Configure-SettingPengumuman">
+    <h2>Configure (Setting Pengumuman)</h2>
+    <img src="images/configure-settingpengumuman.png" alt="Setting Pengumuman">
+    <p>Halaman untuk mengelola pengumuman global yang akan ditampilkan ke semua user sistem. Anda bisa membuat
+        pengumuman baru atau mengubah pengumuman yang sudah ada. Pengumuman ini biasanya muncul di halaman Dashboard
+        atau sebagai notifikasi penting untuk semua staff.</p>
+    <h3>Fitur Utama</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Aksi</th>
+                <th>Deskripsi</th>
+                <th style="width: 80px; text-align: center;">Contoh</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Lihat Pengumuman Aktif</td>
+                <td>
+                    Jika sudah ada pengumuman tersimpan, halaman akan menampilkan form dengan textarea yang sudah terisi
+                    teks pengumuman aktif saat ini. Anda bisa melihat isi pengumuman yang sedang ditampilkan ke semua
+                    user dan mengubahnya sesuai kebutuhan.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Edit/Update Pengumuman</td>
+                <td>
+                    Jika pengumuman sudah ada (form menampilkan teks yang terisi), ubah teks di textarea sesuai
+                    kebutuhan. Ketik pengumuman baru atau edit teks yang ada. Textarea mendukung multiple lines (bisa
+                    enter untuk baris baru). Setelah selesai, klik tombol "Simpan" (biru) untuk update pengumuman.
+                    Pengumuman baru akan langsung tampil ke semua user.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Buat Pengumuman Baru</td>
+                <td>
+                    Jika belum ada pengumuman (form menampilkan textarea kosong), ketik pengumuman baru di textarea. Isi
+                    dengan kalimat pengumuman yang ingin ditampilkan ke semua user (contoh: "Sistem maintenance tanggal
+                    1 Januari 2025" atau "Selamat datang di sistem baru!"). Field ini wajib diisi (required). Setelah
+                    selesai, klik tombol "Simpan" untuk menyimpan pengumuman pertama kali.
+                </td>
+                <td>
+                    <button class="img-trigger-btn" title="Lihat Contoh Gambar" data-src="images/pengumuman-create.png">
+                        <i class="fa-solid fa-image"></i>
+                    </button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <h3>Catatan Penting</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Aspek</th>
+                <th>Keterangan</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Pengumuman Global</td>
+                <td>
+                    Pengumuman yang Anda buat/edit di halaman ini adalah <strong>pengumuman global</strong> yang akan
+                    ditampilkan ke <strong>SEMUA user</strong> sistem (tidak per-user atau per-situs). Gunakan fitur ini
+                    untuk pengumuman penting seperti: maintenance sistem, perubahan aturan, informasi penting terkait
+                    bonus/KPI, libur nasional, dll.
+                </td>
+            </tr>
+            <tr>
+                <td>Auto-Detect Mode (Create vs Update)</td>
+                <td>
+                    Sistem otomatis mendeteksi apakah sudah ada pengumuman tersimpan atau belum:<br>
+                    • <strong>Jika sudah ada</strong> - Form akan terisi dengan teks pengumuman lama, tombol "Simpan"
+                    akan UPDATE pengumuman yang ada<br>
+                    • <strong>Jika belum ada</strong> - Form akan kosong, tombol "Simpan" akan CREATE pengumuman
+                    baru<br>
+                    Anda tidak perlu pilih mode, sistem otomatis handle.
+                </td>
+            </tr>
+            <tr>
+                <td>Textarea Multiline Support</td>
+                <td>
+                    Textarea mendukung <strong>multiple lines</strong> (bisa enter untuk baris baru). Gunakan ini untuk
+                    pengumuman panjang dengan beberapa poin atau paragraf. Contoh:<br>
+                    <code>PENGUMUMAN PENTING:<br>
+                    1. Sistem maintenance tanggal 1 Jan 2025<br>
+                    2. Harap submit data sebelum jam 17:00<br>
+                    3. Hubungi admin jika ada masalah</code>
+                </td>
+            </tr>
+            <tr>
+                <td>Field Wajib Diisi</td>
+                <td>
+                    Field "Pengumuman" memiliki validasi <strong>required</strong> (wajib diisi). Jika Anda coba simpan
+                    dengan textarea kosong, browser akan menampilkan peringatan "Please fill out this field" dan form
+                    tidak bisa di-submit. Minimal ketik 1 karakter untuk bisa simpan.
+                </td>
+            </tr>
+            <tr>
+                <td>Notifikasi Sukses/Error</td>
+                <td>
+                    Setelah klik "Simpan", sistem akan memproses dan redirect ke halaman yang sama dengan notifikasi
+                    sukses (biasanya alert hijau) atau error (alert merah) jika ada masalah. Jika sukses, pengumuman
+                    langsung aktif dan tampil di sistem.
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section id="Configure-SettingsPeriode">
+    <h2>Configure (Settings Periode)</h2>
+    <img src="images/configure-settingperiode.png" alt="Settings Periode">
+    <p>Halaman untuk mengelola pengaturan periode waktu yang digunakan di seluruh sistem untuk laporan, KPI, dan filter
+        data. Periode biasanya dibagi menjadi 2 per tahun (contoh: Periode 1 = Jan-Jun, Periode 2 = Jul-Des). Anda bisa
+        menambah periode baru, mengedit, atau menghapus periode yang tidak digunakan.</p>
+    <h3>Fitur Utama</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Aksi</th>
+                <th>Deskripsi</th>
+                <th style="width: 80px; text-align: center;">Contoh</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Lihat Tabel Daftar Periode</td>
+                <td>
+                    Menampilkan tabel berisi daftar semua periode yang terdaftar dalam sistem. Tabel menampilkan kolom:
+                    Nomor urut, Bulan Dari (tanggal mulai periode), Bulan Ke (tanggal akhir periode), Tahun, Periode
+                    (nomor periode 1/2), dan kolom Action (Edit & Hapus). Data bisa dicari, diurutkan, dan dipaging
+                    untuk memudahkan navigasi.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Tambahkan Periode Baru</td>
+                <td>
+                    Klik tombol "Tambahkan Periode Baru" (biru) di pojok kanan atas untuk membuka halaman form input
+                    periode baru. Isi data periode: Bulan Dari (format: YYYY-MM-DD HH:MM:SS), Bulan Ke (format sama),
+                    Tahun (4 digit, contoh: 2025), dan Periode (angka 1 atau 2). Lalu simpan. Setelah berhasil disimpan,
+                    Anda akan diarahkan kembali ke halaman daftar periode dengan notifikasi sukses.
+                </td>
+                <td>
+                    <button class="img-trigger-btn" title="Lihat Contoh Gambar"
+                        data-src="images/configure-settingsperiode.png">
+                        <i class="fa-solid fa-image"></i>
+                    </button>
+                </td>
+            </tr>
+            <tr>
+                <td>Edit Periode (Tombol Kuning/Pensil)</td>
+                <td>
+                    Klik tombol Edit (icon pensil berwarna kuning) di kolom Action untuk mengubah data periode. Anda
+                    akan diarahkan ke halaman form edit yang sudah terisi dengan data periode saat ini. Ubah data yang
+                    diperlukan (bulan dari/ke, tahun, nomor periode), lalu simpan. Data periode akan diupdate dan Anda
+                    akan diarahkan kembali ke halaman daftar dengan notifikasi sukses.
+                </td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Hapus Periode (Tombol Merah/Trash)</td>
+                <td>
+                    Klik tombol Hapus (icon trash berwarna merah) di kolom Action untuk menghapus periode. Akan muncul
+                    popup konfirmasi SweetAlert: "Apakah anda yakin? Anda tidak akan dapat mengembalikan ini!" dengan
+                    pilihan "Ya, Hapus!" atau "Cancel". Jika klik "Ya, Hapus!", periode akan dihapus permanent dari
+                    sistem dan tabel otomatis refresh. Jika klik "Cancel", tidak ada perubahan.
+                </td>
+                <td>-</td>
+            </tr>
+        </tbody>
+    </table>
+    <h3>Catatan Penting</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Aspek</th>
+                <th>Keterangan</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Format Periode di Sistem</td>
+                <td>
+                    Periode biasanya dibagi menjadi <strong>2 semester per tahun</strong>:<br>
+                    • <strong>Periode 1</strong> - Bulan Dari: 1 Januari 00:00:00, Bulan Ke: 30 Juni 23:59:59<br>
+                    • <strong>Periode 2</strong> - Bulan Dari: 1 Juli 00:00:00, Bulan Ke: 31 Desember 23:59:59<br>
+                    Format tanggal harus lengkap dengan waktu: <code>YYYY-MM-DD HH:MM:SS</code> (contoh: 2025-01-01
+                    00:00:00).
+                </td>
+            </tr>
+            <tr>
+                <td>Validasi Input</td>
+                <td>
+                    Sistem melakukan validasi ketat saat simpan/update periode:<br>
+                    • <strong>Bulan Dari & Bulan Ke</strong> - Harus format <code>Y-m-d H:i:s</code> (contoh: 2025-01-01
+                    00:00:00). Jika format salah, muncul error.<br>
+                    • <strong>Tahun</strong> - Harus 4 digit angka (contoh: 2025). Tidak boleh 3 digit atau 5 digit.<br>
+                    • <strong>Periode</strong> - Harus angka (biasanya 1 atau 2 untuk semester 1 atau 2).<br>
+                    Jika validasi gagal, form akan menampilkan error dan data tidak disimpan.
+                </td>
+            </tr>
+            <tr>
+                <td>Penggunaan Periode di Sistem</td>
+                <td>
+                    Data periode yang dikelola di halaman ini digunakan di <strong>BANYAK fitur</strong> dalam
+                    sistem:<br>
+                    • Filter laporan KPI per periode<br>
+                    • Generate report per periode<br>
+                    • Filter case forum per periode<br>
+                    • Dropdown pilih periode di berbagai halaman<br>
+                    <strong>PENTING:</strong> Jangan hapus periode yang masih ada datanya (laporan, case, KPI) untuk
+                    menghindari error di fitur lain.
+                </td>
+            </tr>
+            <tr>
+                <td>Konfirmasi Hapus Periode</td>
+                <td>
+                    Penghapusan periode menggunakan <strong>konfirmasi 2 langkah</strong> (SweetAlert) untuk menghindari
+                    kesalahan. Setelah klik tombol Hapus, popup akan muncul meminta konfirmasi final.
+                    <strong>PERHATIAN:</strong> Data yang sudah dihapus tidak bisa dikembalikan (permanent delete).
+                    Hapus periode juga bisa menyebabkan error di laporan yang menggunakan periode tersebut.
+                </td>
+            </tr>
+            <tr>
+                <td>Auto Reload Tabel</td>
+                <td>
+                    Setelah hapus periode berhasil, tabel otomatis refresh (reload via AJAX) untuk menampilkan data
+                    terbaru tanpa perlu reload halaman penuh. Ini membuat proses lebih cepat dan smooth.
+                </td>
+            </tr>
+            <tr>
+                <td>Notifikasi Sukses/Error</td>
+                <td>
+                    Sistem menampilkan notifikasi setelah setiap aksi:<br>
+                    • <strong>Toast Hijau (Success)</strong> - "Data berhasil disimpan" / "Data berhasil diupdate" /
+                    "Data berhasil dihapus"<br>
+                    • <strong>Toast Merah (Error)</strong> - "Gagal simpan/update/hapus! Silakan hubungi
+                    Administrator"<br>
+                    • <strong>Alert Error</strong> - "Data tidak ditemukan" (jika periode yang dicari tidak ada)<br>
+                    Notifikasi toast muncul di pojok kanan atas, sementara alert muncul di halaman yang di-redirect.
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+        <footer class="footer">
+            <p>&copy; 2025 Myforum Panel Documentation v 3.0. All rights reserved.</p>
+        </footer>
+
+    </main>
+
+<div id="imgModal" class="modal">
+    <span class="close">&times;</span>
+    <img class="modal-content" id="img01">
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
